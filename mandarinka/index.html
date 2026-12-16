@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Гадалка Мандаринка | Кто ты в 2027</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<!-- Адрес бэкенда на Railway: замени на свой -->
+<script>window.API_URL = "https://YOUR-APP.up.railway.app";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Golos+Text:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тёплый, смешной, праздничный, как открытка от друга
+   IDEA: мини-апп в Telegram — облако слов, которое превращается в персонажа
+   PICTURE: персонаж на цветной фактурной карточке, как в дизайне
+   COLOUR and TYPE: кремовый фон, тёплый коричневый, акценты из палитры персонажей; Nunito
+   LAYOUT: одна колонка шириной телефона, экраны сменяют друг друга */
+:root{color-scheme:light;--bg:#FBF4EA;--ink:#3B2A2A;--mute:#6E5A52;--card:#FFFDF8;--line:#EADCCB;--accent:#E8564B;--gold:#F6C25B;--sel:#3B2A2A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{max-width:440px;margin:0 auto;padding:20px 16px 40px;min-height:100vh;display:flex;flex-direction:column}
+.screen{display:none;flex-direction:column;gap:16px;animation:in .45s ease}
+.screen.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1{margin:6px 0 0;font-weight:900;font-size:clamp(32px,9vw,40px);line-height:1.05}
+.lead{margin:0;color:var(--mute);font-size:16px}
+.cloud{display:flex;flex-wrap:wrap;gap:8px 8px;justify-content:center;padding:18px 10px;background:var(--card);border-radius:24px;box-shadow:0 10px 30px rgba(90,59,46,.08)}
+.w{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:700;transition:transform .15s,background .15s,color .15s}
+.w.s1{font-size:14px}.w.s2{font-size:16px}.w.s3{font-size:18px}
+.w:hover{transform:translateY(-1px)}
+.w[aria-pressed=true]{background:var(--sel);color:#FFFDF8;border-color:var(--sel)}
+.count{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--mute)}
+.dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}
+.count.nope{animation:nope .35s}
+@keyframes nope{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.cta{min-height:54px;border:0;border-radius:16px;background:var(--accent);color:#fff;font-weight:900;font-size:17px;padding:12px 18px;box-shadow:0 8px 20px rgba(232,86,75,.28)}
+.cta:disabled{background:#D9CFC4;color:#8A7B72;box-shadow:none;cursor:not-allowed}
+.ghost{min-height:48px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font-weight:700;padding:10px 16px}
+.star{min-height:54px;border:0;border-radius:16px;background:var(--gold);color:#3B2A2A;font-weight:900;font-size:16px;padding:12px 18px}
+.note{margin:6px 0 0;font-size:13px;color:var(--mute);text-align:center}
+</style>
+
+<div aria-hidden="true" style="position:fixed;top:0;left:0;right:0;height:44px;pointer-events:none;z-index:3;background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='44'%3E%3Cpath d='M0 10 Q42 30 84 12 T168 10' stroke='%232B2B2B' stroke-width='1.6' fill='none'/%3E%3Cg transform='rotate(12 14 22)'%3E%3Crect x='11' y='12' width='6' height='5' rx='1' fill='%232B2B2B'/%3E%3Cellipse cx='14' cy='22' rx='5' ry='7' fill='%23D9533A'/%3E%3C/g%3E%3Cg transform='rotate(-12 42 26)'%3E%3Crect x='39' y='16' width='6' height='5' rx='1' fill='%232B2B2B'/%3E%3Cellipse cx='42' cy='26' rx='5' ry='7' fill='%23E8B54A'/%3E%3C/g%3E%3Cg transform='rotate(12 70 22)'%3E%3Crect x='67' y='12' width='6' height='5' rx='1' fill='%232B2B2B'/%3E%3Cellipse cx='70' cy='22' rx='5' ry='7' fill='%23B9A6D9'/%3E%3C/g%3E%3Cg transform='rotate(-12 98 26)'%3E%3Crect x='95' y='16' width='6' height='5' rx='1' fill='%232B2B2B'/%3E%3Cellipse cx='98' cy='26' rx='5' ry='7' fill='%23FFFFFF'/%3E%3C/g%3E%3Cg transform='rotate(12 126 22)'%3E%3Crect x='123' y='12' width='6' height='5' rx='1' fill='%232B2B2B'/%3E%3Cellipse cx='126' cy='22' rx='5' ry='7' fill='%23D9533A'/%3E%3C/g%3E%3Cg transform='rotate(-12 154 26)'%3E%3Crect x='151' y='16' width='6' height='5' rx='1' fill='%232B2B2B'/%3E%3Cellipse cx='154' cy='26' rx='5' ry='7' fill='%237FA45A'/%3E%3C/g%3E%3C/svg%3E&quot;) repeat-x"></div>
+<style>
+:root{--bg:#172C8F;--ink:#1F2A6B;--mute:#DCE4FF;--card:#FFFDF8;--line:rgba(255,255,255,.5);--accent:#FF8CC6;--gold:#FF9ECF;--pink:#F26AAE}
+body{background:radial-gradient(120% 70% at 50% 0%,#2340B8,#172C8F 55%,#0F1E6B) fixed;color:#FFFFFF;font-family:'Golos Text',system-ui,sans-serif}
+.app{position:relative;z-index:1;padding-top:58px}
+h1,.res h2{font-family:Caveat,cursive;font-weight:700;letter-spacing:0}
+h1{font-size:clamp(46px,13vw,58px);line-height:.95;color:#FFFFFF}
+h1 em{font-style:normal;color:#FF9ECF;text-shadow:0 0 18px rgba(255,158,207,.6)}
+#t3{font-size:42px!important}
+.lead{color:var(--mute)}
+.cloud{background:transparent;border:0;box-shadow:none;padding:8px 0;gap:10px}
+.w{--g:255,209,232;position:relative;border:1.5px solid rgba(255,255,255,.55);color:#FFFFFF;font-weight:600;background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.06));box-shadow:0 0 14px rgba(var(--g),.45),inset 0 0 10px rgba(255,255,255,.12);animation:float 4.5s ease-in-out infinite;transition:background .25s,color .25s,box-shadow .25s,transform .25s}
+.w:nth-child(5n+1){--g:255,209,232;animation-delay:-.4s}
+.w:nth-child(5n+2){--g:226,212,255;animation-delay:-1.3s}
+.w:nth-child(5n+3){--g:201,245,228;animation-delay:-2.1s}
+.w:nth-child(5n+4){--g:255,214,196;animation-delay:-3s}
+.w:nth-child(5n){--g:207,232,255;animation-delay:-3.7s}
+@keyframes float{50%{transform:translateY(-3px)}}
+.w:hover{box-shadow:0 0 22px rgba(var(--g),.8),inset 0 0 10px rgba(255,255,255,.2)}
+.w[aria-pressed=true]{background:rgb(var(--g));color:var(--ink);border-color:#FFFFFF;font-weight:700;box-shadow:0 0 0 3px rgba(var(--g),.35),0 0 28px rgba(var(--g),.95)}
+.w[aria-pressed=true]::after{content:"✦";position:absolute;top:-10px;right:-4px;color:#FFFFFF;font-size:16px;text-shadow:0 0 8px #FFC2E3,0 0 14px #FFC2E3;animation:tw 1.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35;transform:scale(.7) rotate(20deg)}}
+.count{color:var(--mute)}
+.dots i{background:transparent;border:1.5px solid rgba(255,255,255,.7)}.dots i.on{background:#FF9ECF;border-color:#FF9ECF;box-shadow:0 0 10px #FFC2E3}
+.cta{background:#FF8CC6;color:#1A1F5C;border:0;box-shadow:0 8px 24px rgba(10,20,80,.45),0 0 22px rgba(255,140,198,.5);font-weight:700;font-size:17px}
+.cta:disabled{background:rgba(255,255,255,.18);color:rgba(255,255,255,.65);box-shadow:none}
+.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.6);color:#FFFFFF}
+.star{background:#CDBBFF;color:#1A1F5C;border:0;box-shadow:0 8px 24px rgba(10,20,80,.45),0 0 22px rgba(205,187,255,.5)}
+.note,.back{color:var(--mute)}
+.think p{font-family:Caveat,cursive;font-size:36px;font-weight:700;color:#FFFFFF}
+.res{background:var(--card);color:var(--ink);border:0;box-shadow:0 22px 50px rgba(15,25,100,.45);border-radius:26px}
+.res h2{font-size:38px;line-height:1;color:var(--ink)}
+.kicker{color:#5C6390}
+.chips span{background:#EEF1FF;color:#2F3FA8}
+.res .pred{color:#2A2F55}
+.wish{background:#FFE3F1;color:var(--ink);font-family:Caveat,cursive;font-size:24px;line-height:1.2}
+.field label,.field>span{color:#FFFFFF}
+.field input,.field textarea{background:#FFFDF8;border:0;color:var(--ink)}
+.pick{border:3px solid transparent}.pick[aria-pressed=true]{border-color:#FF9ECF;box-shadow:0 0 16px rgba(255,158,207,.8)}
+.picked{color:var(--mute)}.picked b{color:#FFFFFF}
+.pay{background:rgba(255,255,255,.14);color:#FFFFFF;border:1.5px dashed rgba(255,255,255,.6)}
+.toast{background:#FFFDF8;color:var(--ink)}
+</style>
+<main class="app">
+
+<section class="screen on" id="sStart" aria-labelledby="t1">
+  <style>
+.hero{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hero .m{width:118px;height:118px;flex:none;margin-right:-6px}
+.brand{margin:0;font-family:Caveat,cursive;font-weight:700;font-size:28px;line-height:1;color:#FF9ECF}
+.mglow{animation:glow 1.8s ease-in-out infinite;transform-origin:120px 190px}
+@keyframes glow{50%{opacity:.45;transform:scale(.85)}}
+.orbit{width:220px!important;height:220px!important}
+.orbit .m{position:absolute;inset:30px;width:160px;height:160px}
+</style>
+<div class="hero"><div><p class="brand">Гадалка Мандаринка</p><h1 id="t1">Кто ты в <em>2027</em>?</h1></div><svg class="m" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Гадалка Мандаринка в платке смотрит в хрустальный шар">
+  <defs>
+    <radialGradient id="mBall" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#E9D9FF"/><stop offset="1" stop-color="#B58CF2"/></radialGradient>
+    <radialGradient id="mGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFC2E3" stop-opacity=".9"/><stop offset="1" stop-color="#FFC2E3" stop-opacity="0"/></radialGradient>
+    <filter id="mGrain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .18"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/></filter>
+  </defs>
+  <ellipse cx="120" cy="228" rx="72" ry="8" fill="#0A1450" opacity=".35"/>
+  <g>
+    <circle cx="120" cy="120" r="74" fill="#F59A3C"/>
+    <path d="M120 46 A74 74 0 0 1 120 194 Q176 120 120 46 Z" fill="#E4832B"/>
+    <circle cx="82" cy="150" r="2.5" fill="#E4832B"/><circle cx="160" cy="146" r="2.5" fill="#CF7020"/><circle cx="150" cy="168" r="2.5" fill="#CF7020"/><circle cx="96" cy="172" r="2.5" fill="#E4832B"/>
+    <path d="M66 136 Q64 120 70 108" stroke="#FFD2A6" stroke-width="7" stroke-linecap="round" fill="none" opacity=".7"/>
+    <path d="M126 40 q6 -16 22 -20 q-2 16 -20 22 Z" fill="#5E9A4E"/>
+    <path d="M124 44 q0 -8 4 -12" stroke="#6B4436" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M44 112 Q44 40 120 38 Q196 40 196 112 Q160 94 120 94 Q80 94 44 112 Z" fill="#7A4FD6"/>
+    <path d="M120 38 Q196 40 196 112 Q182 104 168 100 Q172 56 120 38 Z" fill="#6440BC"/>
+    <path d="M190 104 Q212 122 204 150 Q196 132 182 124 Z" fill="#7A4FD6"/>
+    <path d="M192 108 Q216 108 218 134 Q204 124 186 120 Z" fill="#6440BC"/>
+    <circle cx="86" cy="62" r="3" fill="#FFC2E3"/><circle cx="118" cy="54" r="3" fill="#FFFFFF"/><circle cx="150" cy="62" r="3" fill="#FFC2E3"/><circle cx="104" cy="76" r="2.5" fill="#FFFFFF"/><circle cx="140" cy="78" r="2.5" fill="#FFFFFF"/>
+    <circle cx="58" cy="104" r="5" fill="#F4C65A"/><circle cx="78" cy="98" r="5" fill="#F4C65A"/><circle cx="99" cy="95" r="5" fill="#F4C65A"/><circle cx="120" cy="94" r="5" fill="#F4C65A"/><circle cx="141" cy="95" r="5" fill="#F4C65A"/><circle cx="162" cy="98" r="5" fill="#F4C65A"/><circle cx="182" cy="104" r="5" fill="#F4C65A"/>
+    <circle cx="48" cy="132" r="8" fill="none" stroke="#F4C65A" stroke-width="3.5"/>
+    <circle cx="100" cy="126" r="16" fill="#FFFDF8"/><circle cx="140" cy="126" r="16" fill="#FFFDF8"/>
+    <circle cx="102" cy="131" r="8.5" fill="#3B2420"/><circle cx="142" cy="131" r="8.5" fill="#3B2420"/>
+    <circle cx="105" cy="127" r="3" fill="#FFFDF8"/><circle cx="145" cy="127" r="3" fill="#FFFDF8"/>
+    <path d="M86 112 Q100 104 114 110" stroke="#4A2E26" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <path d="M126 110 Q140 104 154 112" stroke="#4A2E26" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <ellipse cx="84" cy="150" rx="9" ry="5.5" fill="#F07C7C" opacity=".65"/><ellipse cx="156" cy="150" rx="9" ry="5.5" fill="#F07C7C" opacity=".65"/>
+    <path d="M110 152 Q120 160 132 150" stroke="#4A2E26" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </g>
+  <circle class="mglow" cx="120" cy="190" r="56" fill="url(#mGlow)"/>
+  <path d="M70 168 Q74 190 90 196" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <path d="M170 168 Q166 190 150 196" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <path d="M96 214 L144 214 L152 226 L88 226 Z" fill="#B9874F"/>
+  <rect x="86" y="222" width="68" height="8" rx="3" fill="#9A6A38"/>
+  <circle cx="120" cy="188" r="30" fill="url(#mBall)"/>
+  <path d="M104 176 Q108 166 118 164" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none" opacity=".9"/>
+  <path d="M124 186 l2 -5 2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 Z" fill="#FFFFFF"/>
+  <circle cx="92" cy="196" r="7" fill="#6B4436"/><circle cx="148" cy="196" r="7" fill="#6B4436"/>
+  <path d="M60 192 l2 -6 2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 Z" fill="#FFC2E3"/>
+  <path d="M180 186 l1.6 -5 1.6 5 5 1.6 -5 1.6 -1.6 5 -1.6 -5 -5 -1.6 Z" fill="#FFFFFF"/>
+  <path d="M200 70 l1.6 -5 1.6 5 5 1.6 -5 1.6 -1.6 5 -1.6 -5 -5 -1.6 Z" fill="#FFC2E3"/>
+</svg></div>
+  <p class="lead">Выбери 3 слова, которые лучше всего описывают твой 2026, — и я нагадаю, каким новогодним персонажем ты встретишь 2027.</p>
+  <div class="cloud" id="cloud" role="group" aria-label="Слова про твой год"></div>
+  <div class="count" id="count" aria-live="polite"><span id="countText">Выбрано 0 из 3</span><span class="dots"><i></i><i></i><i></i></span></div>
+  <button class="cta" id="go" disabled>Узнать, кто я в 2027</button>
+  
+</section>
+
+<style>
+.think{align-items:center;justify-content:center;min-height:70vh;text-align:center}
+.orbit{position:relative;width:160px;height:160px}
+.orbit span{position:absolute;inset:0;animation:spin 1.6s linear infinite}
+.orbit span:nth-child(2){animation-duration:2.2s;animation-direction:reverse}
+.orbit span:nth-child(3){animation-duration:2.8s}
+.orbit svg{position:absolute;left:50%;top:0;transform:translateX(-50%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.think p{font-weight:900;font-size:20px;margin:18px 0 0}
+</style>
+<section class="screen think" id="sThink" aria-live="polite">
+  <div class="orbit" aria-hidden="true"><svg class="m" aria-hidden="true" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="mBall" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#E9D9FF"/><stop offset="1" stop-color="#B58CF2"/></radialGradient>
+    <radialGradient id="mGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFC2E3" stop-opacity=".9"/><stop offset="1" stop-color="#FFC2E3" stop-opacity="0"/></radialGradient>
+    <filter id="mGrain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .18"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/></filter>
+  </defs>
+  <ellipse cx="120" cy="228" rx="72" ry="8" fill="#0A1450" opacity=".35"/>
+  <g>
+    <circle cx="120" cy="120" r="74" fill="#F59A3C"/>
+    <path d="M120 46 A74 74 0 0 1 120 194 Q176 120 120 46 Z" fill="#E4832B"/>
+    <circle cx="82" cy="150" r="2.5" fill="#E4832B"/><circle cx="160" cy="146" r="2.5" fill="#CF7020"/><circle cx="150" cy="168" r="2.5" fill="#CF7020"/><circle cx="96" cy="172" r="2.5" fill="#E4832B"/>
+    <path d="M66 136 Q64 120 70 108" stroke="#FFD2A6" stroke-width="7" stroke-linecap="round" fill="none" opacity=".7"/>
+    <path d="M126 40 q6 -16 22 -20 q-2 16 -20 22 Z" fill="#5E9A4E"/>
+    <path d="M124 44 q0 -8 4 -12" stroke="#6B4436" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M44 112 Q44 40 120 38 Q196 40 196 112 Q160 94 120 94 Q80 94 44 112 Z" fill="#7A4FD6"/>
+    <path d="M120 38 Q196 40 196 112 Q182 104 168 100 Q172 56 120 38 Z" fill="#6440BC"/>
+    <path d="M190 104 Q212 122 204 150 Q196 132 182 124 Z" fill="#7A4FD6"/>
+    <path d="M192 108 Q216 108 218 134 Q204 124 186 120 Z" fill="#6440BC"/>
+    <circle cx="86" cy="62" r="3" fill="#FFC2E3"/><circle cx="118" cy="54" r="3" fill="#FFFFFF"/><circle cx="150" cy="62" r="3" fill="#FFC2E3"/><circle cx="104" cy="76" r="2.5" fill="#FFFFFF"/><circle cx="140" cy="78" r="2.5" fill="#FFFFFF"/>
+    <circle cx="58" cy="104" r="5" fill="#F4C65A"/><circle cx="78" cy="98" r="5" fill="#F4C65A"/><circle cx="99" cy="95" r="5" fill="#F4C65A"/><circle cx="120" cy="94" r="5" fill="#F4C65A"/><circle cx="141" cy="95" r="5" fill="#F4C65A"/><circle cx="162" cy="98" r="5" fill="#F4C65A"/><circle cx="182" cy="104" r="5" fill="#F4C65A"/>
+    <circle cx="48" cy="132" r="8" fill="none" stroke="#F4C65A" stroke-width="3.5"/>
+    <circle cx="100" cy="126" r="16" fill="#FFFDF8"/><circle cx="140" cy="126" r="16" fill="#FFFDF8"/>
+    <circle cx="102" cy="131" r="8.5" fill="#3B2420"/><circle cx="142" cy="131" r="8.5" fill="#3B2420"/>
+    <circle cx="105" cy="127" r="3" fill="#FFFDF8"/><circle cx="145" cy="127" r="3" fill="#FFFDF8"/>
+    <path d="M86 112 Q100 104 114 110" stroke="#4A2E26" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <path d="M126 110 Q140 104 154 112" stroke="#4A2E26" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <ellipse cx="84" cy="150" rx="9" ry="5.5" fill="#F07C7C" opacity=".65"/><ellipse cx="156" cy="150" rx="9" ry="5.5" fill="#F07C7C" opacity=".65"/>
+    <path d="M110 152 Q120 160 132 150" stroke="#4A2E26" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </g>
+  <circle class="mglow" cx="120" cy="190" r="56" fill="url(#mGlow)"/>
+  <path d="M70 168 Q74 190 90 196" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <path d="M170 168 Q166 190 150 196" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <path d="M96 214 L144 214 L152 226 L88 226 Z" fill="#B9874F"/>
+  <rect x="86" y="222" width="68" height="8" rx="3" fill="#9A6A38"/>
+  <circle cx="120" cy="188" r="30" fill="url(#mBall)"/>
+  <path d="M104 176 Q108 166 118 164" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none" opacity=".9"/>
+  <path d="M124 186 l2 -5 2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 Z" fill="#FFFFFF"/>
+  <circle cx="92" cy="196" r="7" fill="#6B4436"/><circle cx="148" cy="196" r="7" fill="#6B4436"/>
+  <path d="M60 192 l2 -6 2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 Z" fill="#FFC2E3"/>
+  <path d="M180 186 l1.6 -5 1.6 5 5 1.6 -5 1.6 -1.6 5 -1.6 -5 -5 -1.6 Z" fill="#FFFFFF"/>
+  <path d="M200 70 l1.6 -5 1.6 5 5 1.6 -5 1.6 -1.6 5 -1.6 -5 -5 -1.6 Z" fill="#FFC2E3"/>
+</svg>
+    <span><svg width="26" height="26" viewBox="-12 -12 24 24"><path d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z" fill="#FF9ECF"/></svg></span>
+    <span><svg width="20" height="20" viewBox="-12 -12 24 24"><path d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z" fill="#E8564B"/></svg></span>
+    <span><svg width="16" height="16" viewBox="-12 -12 24 24"><path d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z" fill="#7FB069"/></svg></span>
+  </div>
+  <p id="thinkText">Мандаринка смотрит в шар…</p>
+</section>
+
+<style>
+.res{background:var(--card);border-radius:28px;overflow:hidden;box-shadow:0 14px 40px rgba(90,59,46,.14)}
+.pic{aspect-ratio:380/340;width:100%}
+.pic svg{display:block;width:100%;height:100%}
+.res .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px}
+.kicker{margin:0;font-size:14px;color:var(--mute);font-weight:700}
+.res h2{margin:0;font-weight:900;font-size:28px;line-height:1.1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{padding:5px 11px;border-radius:999px;background:#F3E7DA;color:#5A3B2E;font-size:13px;font-weight:700}
+.pred{margin:4px 0 0;font-size:17px;line-height:1.5}
+.wish{margin:2px 0 0;padding:12px 14px;border-radius:14px;background:#FFF4D6;font-size:16px;line-height:1.45}
+.actions{display:grid;gap:10px}
+.actions .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+<section class="screen" id="sResult">
+  <article class="res">
+    <div class="pic" id="resPic"></div>
+    <div class="body">
+      <p class="kicker">Гадалка Мандаринка нагадала: в 2027 ты —</p>
+      <h2 id="resName"></h2>
+      <div class="chips" id="resChips"></div>
+      <p class="pred" id="resPred"></p>
+    </div>
+  </article>
+  <div class="actions">
+    <button class="cta" id="share">Поделиться с друзьями</button>
+    <button class="star" id="gift">Назначить персонажа другу · 50 ★</button>
+    <div class="row">
+      <button class="ghost" id="again">Пройти ещё раз</button>
+      <button class="ghost" id="story">В сторис</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.back{align-self:flex-start;border:0;background:none;color:var(--mute);font-weight:700;padding:8px 0;min-height:44px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:700;font-size:15px}
+.field input,.field textarea{font:16px Nunito,sans-serif;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.field textarea{min-height:90px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pick{padding:0;border:3px solid transparent;border-radius:14px;overflow:hidden;background:none;aspect-ratio:1/1}
+.pick svg{display:block;width:100%;height:100%}
+.pick[aria-pressed=true]{border-color:var(--ink)}
+.picked{margin:0;font-size:15px;color:var(--mute)}
+.picked b{color:var(--ink)}
+.pay{background:#FFF4D6;border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.45}
+</style>
+<section class="screen" id="sGift" aria-labelledby="t3">
+  <button class="back" id="backRes">← Назад к моему персонажу</button>
+  <h1 id="t3" style="font-size:30px">Назначь персонажа другу</h1>
+  <p class="lead">Сам выбираешь, кем друг будет в 2027, и пишешь своё пожелание. Он думает, что это судьба.</p>
+  <div class="field"><label for="fName">Имя друга</label><input id="fName" value="Маша" autocomplete="off"></div>
+  <div class="field"><span style="font-weight:700;font-size:15px">Кем друг будет в 2027</span><div class="grid" id="grid" role="group" aria-label="Персонажи"></div><p class="picked" id="picked"></p></div>
+  <div class="field"><label for="fWish">Твоё пожелание</label><textarea id="fWish">Пусть 2027 будет таким же громким, как наш смех на кухне в три ночи. Взлетай!</textarea></div>
+  <button class="star" id="pay">Отправить за 50 ★</button>
+</section>
+
+<section class="screen" id="sPaid" aria-labelledby="t4">
+  <div class="pay" id="payNote">В Telegram здесь откроется оплата звёздами, а затем выбор чата. Ниже — что получит друг.</div>
+  <article class="res">
+    <div class="pic" id="frPic"></div>
+    <div class="body">
+      <p class="kicker" id="frKicker"></p>
+      <h2 id="frName"></h2>
+      <p class="pred" id="frPred"></p>
+      <p class="wish" id="frWish"></p>
+    </div>
+  </article>
+  <div class="actions">
+    <button class="cta" id="frTry">А кто я на самом деле? Пройти тест</button>
+  </div>
+  
+</section>
+
+<style>
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);width:min(400px,calc(100% - 32px));background:#3B2A2A;color:#FFFDF8;border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.4;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:transform .3s ease;z-index:5}
+.toast.on{transform:translate(-50%,0)}
+</style>
+<div class="toast" id="toast" role="status"></div>
+</main>
+<template id="t0"><svg viewBox="0 0 380 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Пробка от шампанского радостно подняла руки">
+        <defs>
+          <radialGradient id="bg1" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#F78BC0"/><stop offset="1" stop-color="#F26AAE"/></radialGradient>
+          <filter id="gr1"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.22"/></feComponentTransfer></filter>
+          <path id="st1" d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z"/>
+        </defs>
+        <rect width="380" height="340" fill="url(#bg1)"/>
+        <use href="#st1" x="70" y="70" fill="#F6C25B"/>
+        <use href="#st1" x="318" y="96" fill="#3E7D5A" transform="translate(318 96) scale(1.3) translate(-318 -96)"/>
+        <use href="#st1" x="60" y="250" fill="#FFF6E6"/>
+        <use href="#st1" x="300" y="270" fill="#F6C25B" transform="translate(300 270) scale(0.8) translate(-300 -270)"/>
+        <circle cx="110" cy="120" r="4" fill="#FFF6E6"/><circle cx="286" cy="60" r="5" fill="#FFF6E6"/><circle cx="276" cy="178" r="3.5" fill="#F6C25B"/>
+        <g transform="translate(40 50)">
+          <path d="M130 30 L127 16 M150 26 L150 10 M170 30 L173 16" stroke="#FFF6E6" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="150" cy="246" rx="62" ry="10" fill="#C9787F" opacity="0.45"/>
+          <path d="M136 212 L132 236 M164 212 L169 236" stroke="#6B4436" stroke-width="7" stroke-linecap="round"/>
+          <ellipse cx="128" cy="238" rx="11" ry="6" fill="#6B4436"/><ellipse cx="173" cy="238" rx="11" ry="6" fill="#6B4436"/>
+          <path d="M120 150 Q94 132 88 104" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <path d="M180 150 Q206 132 212 104" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <circle cx="88" cy="100" r="8" fill="#6B4436"/><circle cx="212" cy="100" r="8" fill="#6B4436"/>
+          <rect x="116" y="118" width="68" height="98" rx="18" fill="#E7C08E"/>
+          <path d="M162 118 H166 Q184 118 184 136 V198 Q184 216 166 216 H162 Q176 168 162 118 Z" fill="#D6A873"/>
+          <rect x="110" y="176" width="80" height="40" rx="14" fill="#F4C65A"/>
+          <path d="M168 176 H176 Q190 176 190 190 V202 Q190 216 176 216 H168 Q180 196 168 176 Z" fill="#E3AE3E"/>
+          <path d="M122 184 Q150 196 178 208 M178 184 Q150 196 122 208" stroke="#D19A2E" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M94 132 Q92 58 150 56 Q208 58 206 132 Q150 142 94 132 Z" fill="#F2D5A8"/>
+          <path d="M150 56 Q208 58 206 132 Q192 135 176 136 Q186 84 150 56 Z" fill="#E6C08C"/>
+          <path d="M114 96 Q120 74 142 66" stroke="#FFF6E6" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.8"/>
+          <circle cx="130" cy="104" r="17" fill="#FFFDF8"/><circle cx="170" cy="104" r="17" fill="#FFFDF8"/>
+          <circle cx="135" cy="99" r="9" fill="#3B2420"/><circle cx="175" cy="99" r="9" fill="#3B2420"/>
+          <circle cx="138" cy="95" r="3" fill="#FFFDF8"/><circle cx="178" cy="95" r="3" fill="#FFFDF8"/>
+          <ellipse cx="110" cy="126" rx="10" ry="6" fill="#F08C8C" opacity="0.6"/>
+          <ellipse cx="190" cy="126" rx="10" ry="6" fill="#F08C8C" opacity="0.6"/>
+          <ellipse cx="150" cy="146" rx="11" ry="13" fill="#4A2E26"/>
+          <ellipse cx="150" cy="152" rx="6" ry="5" fill="#E86B6B"/>
+        </g>
+        <rect width="380" height="340" filter="url(#gr1)" style="mix-blend-mode: multiply"/>
+      </svg></template>
+<template id="t1"><svg viewBox="0 0 380 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Мандариновая кожура спит на тёплой батарее зимней ночью">
+        <defs>
+          <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A82F7"/><stop offset="1" stop-color="#6F52E6"/></linearGradient>
+          <radialGradient id="gl2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFC46B" stop-opacity="0.75"/><stop offset="1" stop-color="#FFC46B" stop-opacity="0"/></radialGradient>
+          <filter id="gr2"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.28"/></feComponentTransfer></filter>
+          <path id="st2" d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z"/>
+        </defs>
+        <rect width="380" height="340" fill="url(#bg2)"/>
+        <path d="M20 40 L120 10 M210 60 L320 24 M260 110 L360 80" stroke="#C9D3FF" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/>
+        <use href="#st2" x="60" y="90" fill="#FFE6A8" transform="translate(60 90) scale(0.7) translate(-60 -90)"/>
+        <use href="#st2" x="330" y="150" fill="#FFE6A8"/>
+        <circle cx="100" cy="40" r="2.5" fill="#FFF6E6"/><circle cx="300" cy="44" r="2" fill="#FFF6E6"/><circle cx="40" cy="170" r="2" fill="#FFF6E6"/><circle cx="350" cy="230" r="2.5" fill="#FFF6E6"/>
+        <circle cx="190" cy="200" r="130" fill="url(#gl2)"/>
+        <path d="M0 300 Q90 278 190 292 T380 288 V340 H0 Z" fill="#E9EEFF"/>
+        <path d="M0 316 Q110 300 210 310 T380 306 V340 H0 Z" fill="#CBD4F2"/>
+        <g transform="translate(40 50)">
+          <path d="M132 64 q-10 -12 0 -24 q10 -12 0 -24" stroke="#FFF6E6" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.6"/>
+          <path d="M166 66 q-10 -12 0 -24 q10 -12 0 -24" stroke="#FFF6E6" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.45"/>
+          <text x="214" y="82" font-family="Nunito, sans-serif" font-weight="900" font-size="22" fill="#FFE6A8">z</text>
+          <text x="232" y="60" font-family="Nunito, sans-serif" font-weight="900" font-size="16" fill="#FFE6A8">z</text>
+          <rect x="56" y="160" width="188" height="80" rx="18" fill="#D8D2E4"/>
+          <rect x="68" y="152" width="22" height="88" rx="11" fill="#F6F0E6"/>
+          <rect x="98" y="152" width="22" height="88" rx="11" fill="#F6F0E6"/>
+          <rect x="128" y="152" width="22" height="88" rx="11" fill="#F6F0E6"/>
+          <rect x="158" y="152" width="22" height="88" rx="11" fill="#F6F0E6"/>
+          <rect x="188" y="152" width="22" height="88" rx="11" fill="#F6F0E6"/>
+          <rect x="218" y="152" width="22" height="88" rx="11" fill="#F6F0E6"/>
+          <path d="M214 150 C 240 154 250 178 238 200 C 232 210 236 220 246 222" stroke="#F59A3C" stroke-width="12" stroke-linecap="round" fill="none"/>
+          <path d="M74 158 C 76 112 124 100 156 110 C 190 100 222 116 220 158 Q147 166 74 158 Z" fill="#FFE6BF"/>
+          <path d="M80 160 C 84 120 128 110 156 120 C 188 110 216 124 214 160 Q147 168 80 160 Z" fill="#F59A3C"/>
+          <path d="M150 120 C 188 110 216 124 214 160 Q197 163 180 163 C 188 136 172 122 150 120 Z" fill="#E4832B"/>
+          <circle cx="104" cy="132" r="2.5" fill="#E4832B"/><circle cx="186" cy="138" r="2.5" fill="#CF7020"/><circle cx="170" cy="126" r="2.5" fill="#CF7020"/>
+          <path d="M118 140 q9 8 18 0" stroke="#4A2E26" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M156 140 q9 8 18 0" stroke="#4A2E26" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <ellipse cx="113" cy="152" rx="9" ry="5.5" fill="#F07C7C" opacity="0.65"/>
+          <ellipse cx="181" cy="152" rx="9" ry="5.5" fill="#F07C7C" opacity="0.65"/>
+          <path d="M140 154 q6 5 12 0" stroke="#4A2E26" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M88 156 Q70 160 66 176" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <circle cx="66" cy="180" r="7" fill="#6B4436"/>
+        </g>
+        <rect width="380" height="340" filter="url(#gr2)" style="mix-blend-mode: multiply"/>
+      </svg></template>
+<template id="t2"><svg viewBox="0 0 380 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Кубик колбаски из оливье с майонезом машет рукой, рядом горошина">
+        <defs>
+          <radialGradient id="bg3" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#7FDDB5"/><stop offset="1" stop-color="#43BE8E"/></radialGradient>
+          <filter id="gr3"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.26"/></feComponentTransfer></filter>
+          <path id="st3" d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z"/>
+        </defs>
+        <rect width="380" height="340" fill="url(#bg3)"/>
+        <use href="#st3" x="64" y="64" fill="#F6C25B" transform="translate(64 64) scale(1.4) translate(-64 -64)"/>
+        <use href="#st3" x="320" y="80" fill="#FFF6E6"/>
+        <use href="#st3" x="44" y="230" fill="#F6C25B" transform="translate(44 230) scale(0.8) translate(-44 -230)"/>
+        <use href="#st3" x="336" y="236" fill="#3E7D5A" transform="translate(336 236) scale(1.2) translate(-336 -236)"/>
+        <path d="M100 30 Q190 70 290 30" stroke="#FFF6E6" stroke-width="2" fill="none" opacity="0.5"/>
+        <circle cx="130" cy="44" r="5" fill="#F6C25B"/><circle cx="170" cy="52" r="5" fill="#7FB069"/><circle cx="210" cy="52" r="5" fill="#F8B9C0"/><circle cx="250" cy="44" r="5" fill="#F6C25B"/>
+        <g transform="translate(30 50)">
+          <ellipse cx="160" cy="238" rx="100" ry="10" fill="#5E1A17" opacity="0.45"/>
+          <path d="M108 200 L104 228 M140 214 L142 232" stroke="#6B4436" stroke-width="7" stroke-linecap="round"/>
+          <ellipse cx="100" cy="230" rx="11" ry="6" fill="#6B4436"/><ellipse cx="146" cy="234" rx="11" ry="6" fill="#6B4436"/>
+          <path d="M90 160 Q66 150 58 124" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <circle cx="57" cy="119" r="8" fill="#6B4436"/>
+          <path d="M150 72 L213 101 L150 129 L87 101 Z" fill="#F7C3C4" stroke="#F7C3C4" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M87 101 L150 129 L150 213 L87 184 Z" fill="#EE9FA5" stroke="#EE9FA5" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M150 129 L213 101 L213 184 L150 213 Z" fill="#DC8590" stroke="#DC8590" stroke-width="10" stroke-linejoin="round"/>
+          <circle cx="182" cy="140" r="4" fill="#FFE6E8"/><circle cx="198" cy="160" r="3" fill="#FFE6E8"/><circle cx="170" cy="178" r="3.5" fill="#FFE6E8"/><circle cx="196" cy="128" r="2.5" fill="#FFE6E8"/>
+          <path d="M118 92 C112 78 132 70 140 78 C146 64 168 68 166 82 C182 82 184 100 168 104 C160 112 128 112 118 104 C108 102 110 92 118 92 Z" fill="#FFF6E6"/>
+          <path d="M150 108 C160 110 166 106 168 104 C178 101 182 92 176 86 C176 96 164 100 150 108 Z" fill="#EADBC2"/>
+          <circle cx="106" cy="142" r="14" fill="#FFFDF8"/><circle cx="134" cy="153" r="14" fill="#FFFDF8"/>
+          <circle cx="110" cy="146" r="7.5" fill="#3B2420"/><circle cx="138" cy="157" r="7.5" fill="#3B2420"/>
+          <circle cx="112.5" cy="143" r="2.5" fill="#FFFDF8"/><circle cx="140.5" cy="154" r="2.5" fill="#FFFDF8"/>
+          <ellipse cx="94" cy="164" rx="7" ry="4.5" fill="#E5707A" opacity="0.7"/>
+          <ellipse cx="146" cy="176" rx="7" ry="4.5" fill="#E5707A" opacity="0.7"/>
+          <path d="M100 170 Q118 190 142 181 Z" fill="#4A2E26" stroke="#4A2E26" stroke-width="5" stroke-linejoin="round"/>
+          <rect x="114" y="177" width="9" height="8" rx="2" fill="#FFFDF8" transform="rotate(12 118 181)"/>
+          <circle cx="244" cy="206" r="21" fill="#7FB069"/>
+          <path d="M244 185 A21 21 0 0 1 265 206 A21 21 0 0 1 252 225 Q262 204 244 185 Z" fill="#6A9A57"/>
+          <path d="M232 196 q6 -6 12 -2" stroke="#FFF6E6" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7"/>
+          <circle cx="238" cy="205" r="5.5" fill="#FFFDF8"/><circle cx="252" cy="205" r="5.5" fill="#FFFDF8"/>
+          <circle cx="239.5" cy="206" r="3" fill="#3B2420"/><circle cx="253.5" cy="206" r="3" fill="#3B2420"/>
+          <path d="M240 217 q4 3 8 0" stroke="#3B2A2A" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <ellipse cx="236" cy="213" rx="4" ry="2.5" fill="#E5707A" opacity="0.7"/><ellipse cx="256" cy="213" rx="4" ry="2.5" fill="#E5707A" opacity="0.7"/>
+          <use href="#st3" x="244" y="176" fill="#F6C25B" transform="translate(244 176) scale(0.8) translate(-244 -176)"/>
+        </g>
+        <rect width="380" height="340" filter="url(#gr3)" style="mix-blend-mode: multiply"/>
+      </svg></template>
+<template id="t3"><svg viewBox="0 0 380 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Хлопушка выстреливает конфетти и радуется">
+        <defs>
+          <linearGradient id="bg4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FD6D1"/><stop offset="1" stop-color="#36B3AE"/></linearGradient>
+          <filter id="gr4"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.28"/></feComponentTransfer></filter>
+          <clipPath id="cl4"><rect x="158" y="116" width="68" height="138" rx="18"/></clipPath>
+        </defs>
+        <rect width="380" height="340" fill="url(#bg4)"/>
+        <path d="M192 104 L150 40 M192 104 L192 26 M192 104 L236 38 M192 104 L120 72 M192 104 L266 70" stroke="#FFE6A8" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+        <rect x="140" y="30" width="10" height="16" rx="2" fill="#F6C25B" transform="rotate(-25 145 38)"/>
+        <rect x="228" y="22" width="10" height="16" rx="2" fill="#F8B9C0" transform="rotate(30 233 30)"/>
+        <rect x="112" y="64" width="9" height="14" rx="2" fill="#7FB069" transform="rotate(15 116 71)"/>
+        <rect x="262" y="60" width="9" height="14" rx="2" fill="#E8564B" transform="rotate(-35 266 67)"/>
+        <circle cx="186" cy="20" r="6" fill="#FFF6E6"/><circle cx="160" cy="62" r="5" fill="#F8B9C0"/><circle cx="226" cy="66" r="5" fill="#F6C25B"/><circle cx="96" cy="40" r="4" fill="#FFF6E6"/><circle cx="292" cy="40" r="4" fill="#7FB069"/>
+        <ellipse cx="192" cy="282" rx="64" ry="9" fill="#101845" opacity="0.5"/>
+        <path d="M178 250 L174 276 M206 250 L210 276" stroke="#6B4436" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="170" cy="278" rx="11" ry="6" fill="#6B4436"/><ellipse cx="214" cy="278" rx="11" ry="6" fill="#6B4436"/>
+        <path d="M160 190 Q134 178 128 152" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <circle cx="128" cy="148" r="8" fill="#6B4436"/>
+        <path d="M224 196 Q248 206 256 184" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <circle cx="257" cy="180" r="8" fill="#6B4436"/>
+        <g clip-path="url(#cl4)">
+          <rect x="158" y="116" width="68" height="138" fill="#E8564B"/>
+          <rect x="204" y="116" width="22" height="138" fill="#C9433A"/>
+          <path d="M150 156 L234 128 M150 200 L234 172 M150 244 L234 216" stroke="#FFF1DC" stroke-width="12" opacity="0.9"/>
+        </g>
+        <ellipse cx="192" cy="118" rx="36" ry="10" fill="#F4C65A"/>
+        <path d="M164 114 L160 100 M176 110 L174 96 M190 110 L190 94 M204 110 L206 96 M218 114 L222 100" stroke="#F4C65A" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="178" cy="166" r="13" fill="#FFFDF8"/><circle cx="206" cy="166" r="13" fill="#FFFDF8"/>
+        <circle cx="181" cy="169" r="7" fill="#3B2420"/><circle cx="209" cy="169" r="7" fill="#3B2420"/>
+        <circle cx="183" cy="166" r="2.5" fill="#FFFDF8"/><circle cx="211" cy="166" r="2.5" fill="#FFFDF8"/>
+        <ellipse cx="168" cy="188" rx="7" ry="4.5" fill="#FFB0B0" opacity="0.8"/><ellipse cx="216" cy="188" rx="7" ry="4.5" fill="#FFB0B0" opacity="0.8"/>
+        <path d="M181 192 Q192 210 203 192 Z" fill="#4A2E26" stroke="#4A2E26" stroke-width="4" stroke-linejoin="round"/>
+        <rect width="380" height="340" filter="url(#gr4)" style="mix-blend-mode: multiply"/>
+      </svg></template>
+<template id="t4"><svg viewBox="0 0 380 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Блестящая икринка сидит на бутерброде с маслом">
+        <defs>
+          <radialGradient id="bg5" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#A6D8FF"/><stop offset="1" stop-color="#6FBDF7"/></radialGradient>
+          <radialGradient id="eg5" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#FF9A5E"/><stop offset="1" stop-color="#D63B1F"/></radialGradient>
+          <filter id="gr5"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.24"/></feComponentTransfer></filter>
+          <path id="st5" d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z"/>
+        </defs>
+        <rect width="380" height="340" fill="url(#bg5)"/>
+        <use href="#st5" x="70" y="70" fill="#FFF6E6"/>
+        <use href="#st5" x="312" y="92" fill="#F6C25B"/>
+        <circle cx="300" cy="44" r="4" fill="#FFF6E6"/><circle cx="56" cy="160" r="3.5" fill="#F6C25B"/>
+        <ellipse cx="192" cy="290" rx="110" ry="10" fill="#4F6E47" opacity="0.35"/>
+        <rect x="88" y="236" width="208" height="48" rx="20" fill="#D9A56B"/>
+        <rect x="88" y="232" width="208" height="20" rx="10" fill="#EEC48E"/>
+        <rect x="114" y="222" width="156" height="20" rx="10" fill="#FBE6A2"/>
+        <path d="M134 178 Q114 168 108 146" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <circle cx="107" cy="142" r="8" fill="#6B4436"/>
+        <path d="M250 182 Q272 186 276 204" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <circle cx="277" cy="208" r="8" fill="#6B4436"/>
+        <circle cx="122" cy="214" r="17" fill="url(#eg5)"/><circle cx="117" cy="208" r="4" fill="#FFFDF8" opacity="0.7"/>
+        <circle cx="118" cy="216" r="2.5" fill="#3B2420"/><circle cx="127" cy="216" r="2.5" fill="#3B2420"/>
+        <circle cx="264" cy="212" r="15" fill="url(#eg5)"/><circle cx="259" cy="206" r="3.5" fill="#FFFDF8" opacity="0.7"/>
+        <circle cx="260" cy="214" r="2.5" fill="#3B2420"/><circle cx="268" cy="214" r="2.5" fill="#3B2420"/>
+        <circle cx="192" cy="166" r="62" fill="url(#eg5)"/>
+        <ellipse cx="166" cy="132" rx="20" ry="11" fill="#FFFDF8" opacity="0.65" transform="rotate(-30 166 132)"/>
+        <circle cx="216" cy="124" r="5" fill="#FFFDF8" opacity="0.7"/>
+        <circle cx="174" cy="168" r="15" fill="#FFFDF8"/><circle cx="210" cy="168" r="15" fill="#FFFDF8"/>
+        <circle cx="177" cy="171" r="8" fill="#3B2420"/><circle cx="213" cy="171" r="8" fill="#3B2420"/>
+        <circle cx="180" cy="167" r="3" fill="#FFFDF8"/><circle cx="216" cy="167" r="3" fill="#FFFDF8"/>
+        <ellipse cx="160" cy="192" rx="8" ry="5" fill="#FFB0A0" opacity="0.8"/><ellipse cx="224" cy="192" rx="8" ry="5" fill="#FFB0A0" opacity="0.8"/>
+        <path d="M184 196 Q192 206 200 196" stroke="#4A2E26" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <rect width="380" height="340" filter="url(#gr5)" style="mix-blend-mode: multiply"/>
+      </svg></template>
+<template id="t5"><svg viewBox="0 0 380 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Бенгальский огонь искрится и широко улыбается">
+        <defs>
+          <radialGradient id="bg6" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#F57A66"/><stop offset="1" stop-color="#E3483A"/></radialGradient>
+          <radialGradient id="gw6" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFD98A" stop-opacity="0.7"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>
+          <radialGradient id="co6" cx="42%" cy="38%" r="65%"><stop offset="0" stop-color="#FFF6D8"/><stop offset="1" stop-color="#F6C25B"/></radialGradient>
+          <filter id="gr6"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.26"/></feComponentTransfer></filter>
+          <path id="st6" d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z"/>
+        </defs>
+        <rect width="380" height="340" fill="url(#bg6)"/>
+        <circle cx="190" cy="148" r="110" fill="url(#gw6)"/>
+        <path d="M190 148 L190 38 M190 148 L268 70 M190 148 L300 148 M190 148 L112 70 M190 148 L80 148 M190 148 L134 54 M190 148 L246 54 M190 148 L94 104 M190 148 L286 104" stroke="#FFE6A8" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 8"/>
+        <use href="#st6" x="190" y="30" fill="#FFF6E6"/>
+        <use href="#st6" x="290" y="74" fill="#F6C25B"/>
+        <use href="#st6" x="84" y="82" fill="#F6C25B" transform="translate(84 82) scale(0.8) translate(-84 -82)"/>
+        <use href="#st6" x="318" y="160" fill="#FFF6E6" transform="translate(318 160) scale(0.7) translate(-318 -160)"/>
+        <use href="#st6" x="60" y="166" fill="#FFF6E6" transform="translate(60 166) scale(0.7) translate(-60 -166)"/>
+        <ellipse cx="190" cy="304" rx="40" ry="7" fill="#5E1A17" opacity="0.5"/>
+        <rect x="186" y="192" width="8" height="110" rx="4" fill="#A9ADB8"/>
+        <rect x="186" y="262" width="8" height="40" rx="4" fill="#7F8490"/>
+        <path d="M146 164 Q122 160 114 136" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <circle cx="113" cy="132" r="8" fill="#6B4436"/>
+        <path d="M234 164 Q258 160 266 136" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <circle cx="267" cy="132" r="8" fill="#6B4436"/>
+        <circle cx="190" cy="150" r="48" fill="url(#co6)"/>
+        <circle cx="174" cy="144" r="12" fill="#FFFDF8"/><circle cx="206" cy="144" r="12" fill="#FFFDF8"/>
+        <circle cx="176" cy="146" r="6.5" fill="#3B2420"/><circle cx="208" cy="146" r="6.5" fill="#3B2420"/>
+        <circle cx="178" cy="143" r="2.2" fill="#FFFDF8"/><circle cx="210" cy="143" r="2.2" fill="#FFFDF8"/>
+        <ellipse cx="164" cy="164" rx="6" ry="4" fill="#F08C6C" opacity="0.7"/><ellipse cx="216" cy="164" rx="6" ry="4" fill="#F08C6C" opacity="0.7"/>
+        <path d="M176 166 Q190 184 204 166 Z" fill="#4A2E26" stroke="#4A2E26" stroke-width="4" stroke-linejoin="round"/>
+        <rect width="380" height="340" filter="url(#gr6)" style="mix-blend-mode: multiply"/>
+      </svg></template>
+<template id="t6"><svg viewBox="0 0 380 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Последний кусок холодца на тарелке довольно ухмыляется">
+        <defs>
+          <radialGradient id="bg7" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#D9B8FF"/><stop offset="1" stop-color="#B98CF5"/></radialGradient>
+          <filter id="gr7"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.22"/></feComponentTransfer></filter>
+          <path id="st7" d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z"/>
+        </defs>
+        <rect width="380" height="340" fill="url(#bg7)"/>
+        <use href="#st7" x="72" y="66" fill="#F6C25B"/>
+        <use href="#st7" x="314" y="88" fill="#3E7D5A"/>
+        <circle cx="290" cy="40" r="4" fill="#FFF6E6"/><circle cx="96" cy="140" r="3.5" fill="#FFF6E6"/>
+        <path d="M100 170 q-8 10 0 20 M92 166 q-10 14 0 28 M280 170 q8 10 0 20 M288 166 q10 14 0 28" stroke="#FFF6E6" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
+        <ellipse cx="190" cy="276" rx="124" ry="26" fill="#C9787F" opacity="0.4"/>
+        <ellipse cx="190" cy="268" rx="120" ry="24" fill="#FFF6E6"/>
+        <ellipse cx="190" cy="266" rx="94" ry="16" fill="#F1E4D0"/>
+        <path d="M122 212 Q104 216 108 234" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <circle cx="110" cy="238" r="8" fill="#6B4436"/>
+        <path d="M258 212 Q276 216 272 234" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <circle cx="270" cy="238" r="8" fill="#6B4436"/>
+        <path d="M126 170 Q124 150 146 150 L234 148 Q258 150 256 172 L258 248 Q258 264 240 264 L140 264 Q122 264 122 248 Z" fill="#EBC27A"/>
+        <path d="M226 148 L234 148 Q258 150 256 172 L258 248 Q258 264 240 264 L232 264 Q246 206 226 148 Z" fill="#D9A85C"/>
+        <path d="M136 176 Q134 160 150 158" stroke="#FFF1CF" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.8"/>
+        <circle cx="160" cy="236" r="10" fill="#F08A3C"/><circle cx="160" cy="236" r="5" fill="#F7AE6A"/>
+        <path d="M222 232 q8 -12 16 -4 q-4 10 -16 4 Z M230 238 q10 -2 12 8 q-10 2 -12 -8 Z" fill="#5E9A4E"/>
+        <ellipse cx="196" cy="246" rx="7" ry="4" fill="#A9653A" opacity="0.7"/>
+        <circle cx="172" cy="190" r="14" fill="#FFFDF8"/><circle cx="208" cy="190" r="14" fill="#FFFDF8"/>
+        <circle cx="177" cy="193" r="7.5" fill="#3B2420"/><circle cx="213" cy="193" r="7.5" fill="#3B2420"/>
+        <circle cx="179" cy="190" r="2.5" fill="#FFFDF8"/><circle cx="215" cy="190" r="2.5" fill="#FFFDF8"/>
+        <path d="M157 186 Q172 172 187 186 Z" fill="#D9A85C"/><path d="M193 186 Q208 172 223 186 Z" fill="#D9A85C"/>
+        <ellipse cx="158" cy="208" rx="7" ry="4.5" fill="#F08C8C" opacity="0.6"/><ellipse cx="222" cy="208" rx="7" ry="4.5" fill="#F08C8C" opacity="0.6"/>
+        <path d="M180 214 Q194 222 206 208" stroke="#4A2E26" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <rect width="380" height="340" filter="url(#gr7)" style="mix-blend-mode: multiply"/>
+      </svg></template>
+<template id="t7"><svg viewBox="0 0 380 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Шпротина выглядывает из банки среди своих">
+        <defs>
+          <radialGradient id="bg8" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#FFB39A"/><stop offset="1" stop-color="#FF8E6E"/></radialGradient>
+          <filter id="gr8"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.22"/></feComponentTransfer></filter>
+          <path id="st8" d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z"/>
+        </defs>
+        <rect width="380" height="340" fill="url(#bg8)"/>
+        <use href="#st8" x="66" y="60" fill="#FFF6E6"/>
+        <use href="#st8" x="320" y="70" fill="#E8564B" transform="translate(320 70) scale(0.9) translate(-320 -70)"/>
+        <circle cx="96" cy="120" r="4" fill="#FFF6E6"/><circle cx="300" cy="140" r="3.5" fill="#3E7D5A"/>
+        <rect x="236" y="96" width="96" height="70" rx="30" fill="#C7CAD3" transform="rotate(-28 284 131)"/>
+        <rect x="246" y="104" width="76" height="54" rx="24" fill="#DDE0E7" transform="rotate(-28 284 131)"/>
+        <ellipse cx="190" cy="292" rx="130" ry="10" fill="#9C6A1E" opacity="0.35"/>
+        <rect x="62" y="196" width="256" height="90" rx="40" fill="#B4B8C2"/>
+        <rect x="74" y="204" width="232" height="72" rx="34" fill="#B98535"/>
+        <ellipse cx="120" cy="238" rx="36" ry="12" fill="#C68A3A"/><ellipse cx="120" cy="234" rx="30" ry="6" fill="#9E6A26"/><circle cx="92" cy="236" r="2.5" fill="#3B2420"/>
+        <ellipse cx="262" cy="240" rx="36" ry="12" fill="#C68A3A"/><ellipse cx="262" cy="236" rx="30" ry="6" fill="#9E6A26"/><circle cx="292" cy="238" r="2.5" fill="#3B2420"/>
+        <ellipse cx="136" cy="262" rx="40" ry="11" fill="#D19447"/><circle cx="104" cy="262" r="2.5" fill="#3B2420"/>
+        <ellipse cx="246" cy="262" rx="40" ry="11" fill="#D19447"/><circle cx="278" cy="262" r="2.5" fill="#3B2420"/>
+        <ellipse cx="190" cy="186" rx="34" ry="66" fill="#D79A47"/>
+        <path d="M190 120 Q224 122 224 186 Q224 246 196 252 Q212 186 190 120 Z" fill="#B77A2E"/>
+        <path d="M168 150 Q164 186 172 224" stroke="#F0C27A" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.8"/>
+        <path d="M158 196 Q138 196 132 212 Q150 214 160 206 Z" fill="#B77A2E"/>
+        <path d="M222 196 Q242 196 248 212 Q230 214 220 206 Z" fill="#9E6A26"/>
+        <circle cx="178" cy="160" r="13" fill="#FFFDF8"/><circle cx="204" cy="160" r="13" fill="#FFFDF8"/>
+        <circle cx="181" cy="163" r="7" fill="#3B2420"/><circle cx="207" cy="163" r="7" fill="#3B2420"/>
+        <circle cx="183" cy="160" r="2.5" fill="#FFFDF8"/><circle cx="209" cy="160" r="2.5" fill="#FFFDF8"/>
+        <ellipse cx="168" cy="182" rx="6" ry="4" fill="#F08C6C" opacity="0.7"/><ellipse cx="214" cy="182" rx="6" ry="4" fill="#F08C6C" opacity="0.7"/>
+        <path d="M182 186 Q191 194 200 186" stroke="#4A2E26" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M70 232 Q190 300 310 232" stroke="#C7CAD3" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <rect width="380" height="340" filter="url(#gr8)" style="mix-blend-mode: multiply"/>
+      </svg></template>
+<template id="t8"><svg viewBox="0 0 380 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Стеклянный ёлочный огурец висит на нитке и смущённо улыбается">
+        <defs>
+          <linearGradient id="bg9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F78BC0"/><stop offset="1" stop-color="#F26AAE"/></linearGradient>
+          <filter id="gr9"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.28"/></feComponentTransfer></filter>
+          <path id="st9" d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z"/>
+        </defs>
+        <rect width="380" height="340" fill="url(#bg9)"/>
+        <path d="M0 40 Q120 70 220 40 T380 50" stroke="#2E7A52" stroke-width="16" stroke-linecap="round" fill="none" opacity="0.8"/>
+        <use href="#st9" x="76" y="120" fill="#FFE6A8"/>
+        <use href="#st9" x="306" y="180" fill="#FFE6A8" transform="translate(306 180) scale(0.8) translate(-306 -180)"/>
+        <circle cx="96" cy="230" r="2.5" fill="#FFF6E6"/><circle cx="290" cy="100" r="2.5" fill="#FFF6E6"/><circle cx="320" cy="270" r="2" fill="#FFF6E6"/><circle cx="60" cy="290" r="2" fill="#FFF6E6"/>
+        <path d="M190 44 L190 68" stroke="#FFF6E6" stroke-width="2.5"/>
+        <circle cx="190" cy="66" r="5" fill="none" stroke="#F4C65A" stroke-width="3"/>
+        <rect x="176" y="70" width="28" height="18" rx="5" fill="#F4C65A"/>
+        <path d="M176 76 H204" stroke="#D19A2E" stroke-width="2"/>
+        <path d="M148 140 Q122 150 120 174" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <circle cx="120" cy="178" r="8" fill="#6B4436"/>
+        <path d="M232 150 Q252 164 250 186" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <circle cx="250" cy="190" r="8" fill="#6B4436"/>
+        <ellipse cx="190" cy="180" rx="46" ry="96" fill="#6FAE5C"/>
+        <path d="M190 84 Q236 96 236 180 Q236 266 196 276 Q222 180 190 84 Z" fill="#4F8F43"/>
+        <ellipse cx="166" cy="170" rx="8" ry="56" fill="#FFFDF8" opacity="0.45"/>
+        <circle cx="178" cy="222" r="5" fill="#5A9A4A"/><circle cx="206" cy="240" r="4.5" fill="#3E7A36"/><circle cx="214" cy="112" r="4" fill="#3E7A36"/><circle cx="170" cy="252" r="4" fill="#5A9A4A"/><circle cx="210" cy="206" r="4" fill="#3E7A36"/>
+        <circle cx="176" cy="150" r="13" fill="#FFFDF8"/><circle cx="204" cy="150" r="13" fill="#FFFDF8"/>
+        <circle cx="174" cy="155" r="7" fill="#3B2420"/><circle cx="202" cy="155" r="7" fill="#3B2420"/>
+        <circle cx="176" cy="152" r="2.5" fill="#FFFDF8"/><circle cx="204" cy="152" r="2.5" fill="#FFFDF8"/>
+        <ellipse cx="164" cy="174" rx="9" ry="5.5" fill="#F08C8C" opacity="0.75"/><ellipse cx="214" cy="174" rx="9" ry="5.5" fill="#F08C8C" opacity="0.75"/>
+        <path d="M182 178 q4 4 8 0 q4 -4 8 0" stroke="#4A2E26" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        <rect width="380" height="340" filter="url(#gr9)" style="mix-blend-mode: multiply"/>
+      </svg></template>
+<template id="t9"><svg viewBox="0 0 380 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Пульт от телевизора, за который тянут с двух сторон">
+        <defs>
+          <radialGradient id="bg10" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#FFAE70"/><stop offset="1" stop-color="#FF8A3D"/></radialGradient>
+          <filter id="gr10"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.24"/></feComponentTransfer></filter>
+          <path id="st10" d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z"/>
+        </defs>
+        <rect width="380" height="340" fill="url(#bg10)"/>
+        <use href="#st10" x="70" y="60" fill="#F6C25B"/>
+        <use href="#st10" x="316" y="64" fill="#FFF6E6"/>
+        <circle cx="300" cy="130" r="3.5" fill="#FFF6E6"/><circle cx="74" cy="280" r="3.5" fill="#F6C25B"/>
+        <path d="M110 150 q6 -6 12 0 M262 182 q6 -6 12 0 M104 200 q6 -6 12 0" stroke="#FFF6E6" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
+        <ellipse cx="190" cy="300" rx="62" ry="9" fill="#4F6E47" opacity="0.4"/>
+        <path d="M176 268 L172 292 M204 268 L208 292" stroke="#6B4436" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="168" cy="294" rx="11" ry="6" fill="#6B4436"/><ellipse cx="212" cy="294" rx="11" ry="6" fill="#6B4436"/>
+        <path d="M0 176 Q80 166 146 178" stroke="#8A5A3E" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <circle cx="148" cy="178" r="12" fill="#8A5A3E"/>
+        <path d="M380 206 Q300 198 234 210" stroke="#C48A5E" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <circle cx="232" cy="210" r="12" fill="#C48A5E"/>
+        <rect x="150" y="70" width="80" height="200" rx="26" fill="#4A4556"/>
+        <path d="M206 70 H204 Q230 70 230 96 V244 Q230 270 204 270 H206 Q218 170 206 70 Z" fill="#363241"/>
+        <path d="M162 92 Q164 80 176 78" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.35"/>
+        <circle cx="176" cy="104" r="13" fill="#FFFDF8"/><circle cx="204" cy="104" r="13" fill="#FFFDF8"/>
+        <circle cx="179" cy="102" r="7" fill="#3B2420"/><circle cx="207" cy="102" r="7" fill="#3B2420"/>
+        <circle cx="181" cy="99" r="2.5" fill="#FFFDF8"/><circle cx="209" cy="99" r="2.5" fill="#FFFDF8"/>
+        <path d="M180 124 Q190 134 200 124" stroke="#FFFDF8" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <circle cx="190" cy="152" r="9" fill="#E8564B"/>
+        <rect x="164" y="172" width="12" height="8" rx="3" fill="#E8564B"/><rect x="180" y="172" width="12" height="8" rx="3" fill="#7FB069"/><rect x="196" y="172" width="12" height="8" rx="3" fill="#F6C25B"/><rect x="212" y="172" width="8" height="8" rx="3" fill="#5B8BE0"/>
+        <circle cx="172" cy="200" r="6" fill="#E8E2D6"/><circle cx="190" cy="200" r="6" fill="#E8E2D6"/><circle cx="208" cy="200" r="6" fill="#E8E2D6"/>
+        <circle cx="172" cy="220" r="6" fill="#E8E2D6"/><circle cx="190" cy="220" r="6" fill="#E8E2D6"/><circle cx="208" cy="220" r="6" fill="#E8E2D6"/>
+        <circle cx="172" cy="240" r="6" fill="#E8E2D6"/><circle cx="190" cy="240" r="6" fill="#E8E2D6"/><circle cx="208" cy="240" r="6" fill="#E8E2D6"/>
+        <rect width="380" height="340" filter="url(#gr10)" style="mix-blend-mode: multiply"/>
+      </svg></template><script>
+{
+// ===== Настройки: впиши адрес своего бэкенда на Railway =====
+const API = window.API_URL || 'https://YOUR-APP.up.railway.app';
+// =============================================================
+const tg = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData ? window.Telegram.WebApp : null;
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C = [
+ {n:'Пробка от шампанского',w:['рискнул','перемены','переезд'],p:['В 2027 ты взлетишь резко и громко. Главное — заранее выбрать, куда приземляться.','Год начнётся с хлопка: одно смелое решение — и всё закрутится.','Ты долго был(а) под давлением. В 2027 — наконец-то выстрел.']},
+ {n:'Мандариновая кожура на батарее',w:['сон','дом','сериалы'],p:['Год без суеты. Тебя будут ценить за то, что рядом с тобой спокойно и пахнет праздником.','2027 — год тёплых батарей и мягких пледов. Сил хватит на всё, что действительно важно.','Ты научишься отдыхать без чувства вины. Это и будет главное достижение года.']},
+ {n:'Колбаска из оливье',w:['работа','семья','стабильность'],p:['Без тебя в 2027 ничего не сложится. Буквально: ты основа салата.','На тебе держится всё — и в 2027 это наконец заметят.','Год стабильности: ты на своём месте, и это место — в центре стола.']},
+ {n:'Хлопушка',w:['праздники','друзья','мемы'],p:['В тебе столько сюрпризов, что 2027 сам удивится. Дёрни за верёвочку — и понеслось.','Ты будешь поводом для праздника — даже во вторник.','В 2027 друзья будут звать тебя первым делом. С тобой веселее.']},
+ {n:'Икринка',w:['учёба','рост','новое хобби'],p:['Маленький старт — большое будущее. В 2027 из тебя вырастет что-то серьёзное.','Новое хобби станет чем-то большим. Только не бросай на середине.','Ты блестишь сильнее, чем думаешь. В 2027 это увидят все.']},
+ {n:'Бенгальский огонь',w:['вдохновение','кофе','суета'],p:['Весь год будешь вспыхивать идеями. Только не забывай перезаряжаться.','Одна твоя искра запустит то, о чём будут говорить весь год.','Меньше кофе, больше огня: 2027 — год, когда идеи станут делами.']},
+ {n:'Последний кусок холодца',w:['выгорание','терпение','усталость'],p:['Ты переживёшь всё и всех. В 2027 тебя наконец оценят по достоинству — с горчицей.','Ты дрожишь, но держишь форму. В 2027 это станет суперсилой.','Год восстановления: остынешь, соберёшься — и будешь лучше прежнего.']},
+ {n:'Шпротина',w:['любовь','отдых','тишина'],p:['Ты будешь среди своих — и это главное. Банка тесная, зато все тёплые.','В 2027 рядом окажутся те, с кем хорошо молчать. Это и есть счастье.','Год любви и тишины. Твоя банка — твои правила.']},
+ {n:'Ёлочный огурец',w:['путешествия','хаос','мечты'],p:['Ты не как все — и в 2027 тебя будут искать на каждой ёлке.','Год странных совпадений и сбывающихся мечт. Держись за нитку.','Твой хаос в 2027 сложится в красивый узор. Почти как задумано.']},
+ {n:'Пульт от телевизора 31-го',w:['деньги','карьера','удача'],p:['В 2027 за тебя будут бороться. Решай, кому включать «Иронию судьбы».','Год, когда ты наконец переключишь канал на то, что нравится тебе.','Удача на твоей стороне: в 2027 все кнопки работают.']}
+];
+const art = i => $('t'+i).innerHTML;
+const rint = n => Math.floor(Math.random()*n);
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=rint(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const show = id => { document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on', s.id===id)); window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}); };
+const haptic = kind => { try { if (!tg) return; if (kind==='sel') tg.HapticFeedback.selectionChanged(); else tg.HapticFeedback.notificationOccurred(kind); } catch(e){} };
+let picked=[], result=null, giftChar=0, toastT=0, busy=false;
+const toast = t => { const el=$('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('on'),3600); };
+
+async function api(path, body){
+  const r = await fetch(API+path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(Object.assign({init_data: tg ? tg.initData : ''}, body||{}))});
+  if (!r.ok) throw new Error('api '+r.status);
+  return r.json();
+}
+function needTg(){ if (tg) return true; toast('Эта кнопка работает внутри Telegram.'); return false; }
+
+function buildCloud(){
+  const words = shuffle(C.flatMap((c,i)=>c.w.map(w=>({w,i}))));
+  const cl=$('cloud'); cl.textContent='';
+  words.forEach((o,k)=>{ const b=document.createElement('button'); b.type='button'; b.className='w s'+(1+(k*7)%3); b.textContent=o.w; b.dataset.i=o.i; b.setAttribute('aria-pressed','false'); b.addEventListener('click',()=>toggle(b)); cl.appendChild(b); });
+  picked=[]; upd();
+}
+function toggle(b){
+  const on=b.getAttribute('aria-pressed')==='true';
+  if (on){ b.setAttribute('aria-pressed','false'); picked=picked.filter(x=>x!==b); }
+  else { if (picked.length>=3){ const c=$('count'); c.classList.remove('nope'); void c.offsetWidth; c.classList.add('nope'); haptic('warning'); return; } b.setAttribute('aria-pressed','true'); picked.push(b); }
+  haptic('sel'); upd();
+}
+function upd(){
+  $('countText').textContent = picked.length===3 ? 'Готово! Жми кнопку' : 'Выбрано '+picked.length+' из 3';
+  document.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('on', k<picked.length));
+  $('go').disabled = picked.length!==3;
+}
+function decide(){
+  const score={}; picked.forEach(b=>{ score[b.dataset.i]=(score[b.dataset.i]||0)+1; });
+  const max=Math.max(...Object.values(score)); const top=Object.keys(score).filter(k=>score[k]===max);
+  return +top[rint(top.length)];
+}
+$('go').addEventListener('click',()=>{
+  const i=decide(), p=rint(3); result={i,p,words:picked.map(b=>b.textContent),pred:C[i].p[p]};
+  show('sThink');
+  const lines=['Мандаринка смотрит в шар…','Режем оливье…','Спрашиваем куранты…']; let k=0; $('thinkText').textContent=lines[0];
+  const t=setInterval(()=>{ k++; if (k<lines.length) $('thinkText').textContent=lines[k]; },650);
+  setTimeout(()=>{ clearInterval(t); renderResult(); show('sResult'); haptic('success'); }, reduce?200:2000);
+});
+function renderResult(){
+  const c=C[result.i]; $('resPic').innerHTML=art(result.i); $('resName').textContent=c.n;
+  const ch=$('resChips'); ch.textContent=''; result.words.forEach(w=>{ const s=document.createElement('span'); s.textContent=w; ch.appendChild(s); });
+  $('resPred').textContent=result.pred;
+}
+
+// Бесплатный шеринг своей карточки в любой чат
+$('share').addEventListener('click', async ()=>{
+  if (!needTg() || busy) return; busy=true;
+  try { const r=await api('/api/share',{char:result.i,pred:result.p}); tg.shareMessage(r.id, ok=>{ if (ok) haptic('success'); }); }
+  catch(e){ toast('Не получилось подготовить карточку. Попробуй ещё раз.'); }
+  finally { busy=false; }
+});
+// Сторис
+$('story').addEventListener('click', ()=>{
+  if (!needTg()) return;
+  const media=new URL('cards/c'+result.i+'.jpg', location.href).href;
+  try { tg.shareToStory(media, {text:'Гадалка Мандаринка нагадала: в 2027 я — '+C[result.i].n+'. А ты?'}); } catch(e){ toast('Сторис недоступны в этой версии Telegram.'); }
+});
+$('again').addEventListener('click',()=>{ buildCloud(); show('sStart'); });
+
+function buildGrid(){
+  const g=$('grid'); g.textContent='';
+  C.forEach((c,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='pick'; b.setAttribute('aria-label',c.n); b.setAttribute('aria-pressed',String(i===giftChar)); b.innerHTML=art(i); b.addEventListener('click',()=>{ giftChar=i; haptic('sel'); buildGrid(); }); g.appendChild(b); });
+  $('picked').textContent=''; const s=document.createElement('span'); s.textContent='Выбран: '; const bb=document.createElement('b'); bb.textContent=C[giftChar].n; $('picked').append(s,bb);
+}
+$('gift').addEventListener('click',()=>{ giftChar=result?result.i:0; buildGrid(); show('sGift'); });
+$('backRes').addEventListener('click',()=>show('sResult'));
+
+// Платный подарок: счёт в Stars → после оплаты — подготовленное сообщение → выбор чата
+let lastPaid=null;
+async function sendGift(gid,name,wish){
+  try {
+    const r=await api('/api/gift_share',{gift_id:gid});
+    lastPaid=null;
+    friendView(r.name, r.char, r.wish, C[r.char].p[r.pred], 'Оплачено! Выбери чат, куда отправить сюрприз. Вот что получит друг:');
+    tg.shareMessage(r.id);
+  } catch(e){ lastPaid=gid; toast('Оплата прошла, но отправка не подготовилась. Нажми «Отправить» ещё раз — повторно платить не нужно.'); }
+}
+$('pay').addEventListener('click', async ()=>{
+  if (!needTg() || busy) return;
+  const name=$('fName').value.trim().slice(0,40), wish=$('fWish').value.trim().slice(0,300);
+  busy=true; $('pay').disabled=true;
+  const done=()=>{ busy=false; $('pay').disabled=false; };
+  if (lastPaid){ await sendGift(lastPaid,name,wish); done(); return; }
+  try {
+    const inv=await api('/api/invoice',{name,char:giftChar,wish});
+    tg.openInvoice(inv.link, async status=>{
+      if (status==='paid'){ haptic('success'); await sendGift(inv.gift_id,name,wish); }
+      else if (status==='failed') toast('Оплата не прошла.');
+      done();
+    });
+  } catch(e){ toast('Не получилось создать счёт. Попробуй ещё раз.'); done(); }
+});
+
+function friendView(name,i,wish,pred,note){
+  $('payNote').textContent=note; $('payNote').style.display=note?'block':'none';
+  $('frPic').innerHTML=art(i);
+  $('frKicker').textContent = name ? name+', Гадалка Мандаринка нагадала: в 2027 ты —' : 'Гадалка Мандаринка нагадала: в 2027 ты —';
+  $('frName').textContent=C[i].n; $('frPred').textContent=pred;
+  $('frWish').textContent=wish; $('frWish').style.display=wish?'block':'none';
+  show('sPaid');
+}
+$('frTry').addEventListener('click',()=>{ buildCloud(); show('sStart'); });
+
+// Запуск: тема Telegram и открытие подарка по ссылке ?startapp=g_<id>
+if (tg){
+  tg.ready(); tg.expand();
+  try { tg.setHeaderColor('#172C8F'); tg.setBackgroundColor('#172C8F'); } catch(e){}
+}
+buildCloud();
+const sp = tg && tg.initDataUnsafe ? tg.initDataUnsafe.start_param : null;
+if (sp && sp.startsWith('g_')){
+  fetch(API+'/api/gift/'+encodeURIComponent(sp.slice(2))).then(r=>r.ok?r.json():null).then(g=>{
+    if (g && C[g.char]) friendView(g.name, g.char, g.wish, C[g.char].p[g.pred], '');
+  }).catch(()=>{});
+}
+}
+</script>
+
+</body>
+</html>
