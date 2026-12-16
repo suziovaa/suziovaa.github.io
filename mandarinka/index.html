@@ -266,6 +266,7 @@ h1 em{font-style:normal;color:#FF9ECF;text-shadow:0 0 18px rgba(255,158,207,.6)}
   <div class="field"><label for="fName">Имя друга</label><input id="fName" value="Маша" autocomplete="off"></div>
   <div class="field"><span style="font-weight:700;font-size:15px">Кем друг будет в 2027</span><div class="grid" id="grid" role="group" aria-label="Персонажи"></div><p class="picked" id="picked"></p></div>
   <div class="field"><label for="fWish">Твоё пожелание</label><textarea id="fWish">Пусть 2027 будет таким же громким, как наш смех на кухне в три ночи. Взлетай!</textarea></div>
+  <div class="field"><label for="fPromo">Промокод (если есть)</label><input id="fPromo" autocomplete="off" autocapitalize="characters" placeholder="Например, MANDARIN"></div>
   <button class="star" id="pay">Отправить за 50 ★</button>
 </section>
 
@@ -668,7 +669,7 @@ const toast = t => { const el=$('toast'); el.textContent=t; el.classList.add('on
 
 async function api(path, body){
   const r = await fetch(API+path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(Object.assign({init_data: tg ? tg.initData : ''}, body||{}))});
-  if (!r.ok) throw new Error('api '+r.status);
+  if (!r.ok){ let d=''; try { d=(await r.json()).detail; } catch(e){} const err=new Error('api '+r.status); err.detail=typeof d==='string'?d:''; throw err; }
   return r.json();
 }
 function needTg(){ if (tg) return true; toast('Эта кнопка работает внутри Telegram.'); return false; }
@@ -737,7 +738,7 @@ async function sendGift(gid,name,wish){
   try {
     const r=await api('/api/gift_share',{gift_id:gid});
     lastPaid=null;
-    friendView(r.name, r.char, r.wish, C[r.char].p[r.pred], 'Оплачено! Выбери чат, куда отправить сюрприз. Вот что получит друг:');
+    friendView(r.name, r.char, r.wish, C[r.char].p[r.pred], 'Готово! Выбери чат, куда отправить сюрприз. Вот что получит друг:');
     tg.shareMessage(r.id);
   } catch(e){ lastPaid=gid; toast('Оплата прошла, но отправка не подготовилась. Нажми «Отправить» ещё раз — повторно платить не нужно.'); }
 }
@@ -748,13 +749,14 @@ $('pay').addEventListener('click', async ()=>{
   const done=()=>{ busy=false; $('pay').disabled=false; };
   if (lastPaid){ await sendGift(lastPaid,name,wish); done(); return; }
   try {
-    const inv=await api('/api/invoice',{name,char:giftChar,wish});
+    const inv=await api('/api/invoice',{name,char:giftChar,wish,promo:$('fPromo').value.trim()});
+    if (inv.free){ haptic('success'); await sendGift(inv.gift_id,name,wish); done(); return; }
     tg.openInvoice(inv.link, async status=>{
       if (status==='paid'){ haptic('success'); await sendGift(inv.gift_id,name,wish); }
       else if (status==='failed') toast('Оплата не прошла.');
       done();
     });
-  } catch(e){ toast('Не получилось создать счёт. Попробуй ещё раз.'); done(); }
+  } catch(e){ toast(e.detail || 'Не получилось создать счёт. Попробуй ещё раз.'); done(); }
 });
 
 function friendView(name,i,wish,pred,note){
