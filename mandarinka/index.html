@@ -8,7 +8,7 @@
 <!-- Адрес бэкенда на Railway: замени на свой -->
 <script>window.API_URL = "https://gadalka-bot-production.up.railway.app";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Golos+Text:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@1,700&family=Golos+Text:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: тёплый, смешной, праздничный, как открытка от друга
    IDEA: мини-апп в Telegram — облако слов, которое превращается в персонажа
@@ -47,7 +47,7 @@ h1{margin:6px 0 0;font-weight:900;font-size:clamp(32px,9vw,40px);line-height:1.0
 .note{margin:6px 0 0;font-size:13px;color:var(--mute);text-align:center}
 </style>
 
-<div aria-hidden="true" style="position:fixed;top:0;left:0;right:0;height:44px;pointer-events:none;z-index:3;background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='44'%3E%3Cpath d='M0 10 Q42 30 84 12 T168 10' stroke='%232B2B2B' stroke-width='1.6' fill='none'/%3E%3Cg transform='rotate(12 14 22)'%3E%3Crect x='11' y='12' width='6' height='5' rx='1' fill='%232B2B2B'/%3E%3Cellipse cx='14' cy='22' rx='5' ry='7' fill='%23D9533A'/%3E%3C/g%3E%3Cg transform='rotate(-12 42 26)'%3E%3Crect x='39' y='16' width='6' height='5' rx='1' fill='%232B2B2B'/%3E%3Cellipse cx='42' cy='26' rx='5' ry='7' fill='%23E8B54A'/%3E%3C/g%3E%3Cg transform='rotate(12 70 22)'%3E%3Crect x='67' y='12' width='6' height='5' rx='1' fill='%232B2B2B'/%3E%3Cellipse cx='70' cy='22' rx='5' ry='7' fill='%23B9A6D9'/%3E%3C/g%3E%3Cg transform='rotate(-12 98 26)'%3E%3Crect x='95' y='16' width='6' height='5' rx='1' fill='%232B2B2B'/%3E%3Cellipse cx='98' cy='26' rx='5' ry='7' fill='%23FFFFFF'/%3E%3C/g%3E%3Cg transform='rotate(12 126 22)'%3E%3Crect x='123' y='12' width='6' height='5' rx='1' fill='%232B2B2B'/%3E%3Cellipse cx='126' cy='22' rx='5' ry='7' fill='%23D9533A'/%3E%3C/g%3E%3Cg transform='rotate(-12 154 26)'%3E%3Crect x='151' y='16' width='6' height='5' rx='1' fill='%232B2B2B'/%3E%3Cellipse cx='154' cy='26' rx='5' ry='7' fill='%237FA45A'/%3E%3C/g%3E%3C/svg%3E&quot;) repeat-x"></div>
+<div class="lights" aria-hidden="true"><svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 4 Q25 16 50 8 T100 6" stroke="#3A2A20" stroke-width=".5" fill="none" vector-effect="non-scaling-stroke"/></svg><i style="left:4%;--c:#FFC46B;animation-delay:-0s"></i><i style="left:14%;--c:#FF7A59;animation-delay:-0.7s"></i><i style="left:24%;--c:#FFE7B0;animation-delay:-1.4s"></i><i style="left:34%;--c:#E0564B;animation-delay:-0.3s"></i><i style="left:44%;--c:#FFC46B;animation-delay:-1.1s"></i><i style="left:54%;--c:#FFE7B0;animation-delay:-0.5s"></i><i style="left:64%;--c:#FF7A59;animation-delay:-1.6s"></i><i style="left:74%;--c:#FFC46B;animation-delay:-0.9s"></i><i style="left:84%;--c:#E0564B;animation-delay:-0.2s"></i><i style="left:94%;--c:#FFE7B0;animation-delay:-1.3s"></i></div><div class="bokeh" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
 <style>
 :root{--bg:#172C8F;--ink:#1F2A6B;--mute:#DCE4FF;--card:#FFFDF8;--line:rgba(255,255,255,.5);--accent:#FF8CC6;--gold:#FF9ECF;--pink:#F26AAE}
 body{background:radial-gradient(120% 70% at 50% 0%,#2340B8,#172C8F 55%,#0F1E6B) fixed;color:#FFFFFF;font-family:'Golos Text',system-ui,sans-serif}
@@ -104,11 +104,11 @@ h1 em{font-style:normal;color:#FF9ECF;text-shadow:0 0 18px rgba(255,158,207,.6)}
 </style>
 <div class="hero"><div><p class="brand">Гадалка Мандаринка</p><h1 id="t1">Кто ты в <em>2027</em>?</h1></div><svg class="m" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Гадалка Мандаринка в платке смотрит в хрустальный шар">
   <defs>
-    <radialGradient id="mBall" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#E9D9FF"/><stop offset="1" stop-color="#B58CF2"/></radialGradient>
-    <radialGradient id="mGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFC2E3" stop-opacity=".9"/><stop offset="1" stop-color="#FFC2E3" stop-opacity="0"/></radialGradient>
+    <radialGradient id="mBall" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#FFE3B8"/><stop offset="1" stop-color="#E0894A"/></radialGradient>
+    <radialGradient id="mGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFC98A" stop-opacity=".9"/><stop offset="1" stop-color="#FFC98A" stop-opacity="0"/></radialGradient>
     <filter id="mGrain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .18"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/></filter>
   </defs>
-  <ellipse cx="120" cy="228" rx="72" ry="8" fill="#0A1450" opacity=".35"/>
+  <ellipse cx="120" cy="228" rx="72" ry="8" fill="#000000" opacity=".35"/>
   <g>
     <circle cx="120" cy="120" r="74" fill="#F59A3C"/>
     <path d="M120 46 A74 74 0 0 1 120 194 Q176 120 120 46 Z" fill="#E4832B"/>
@@ -116,11 +116,11 @@ h1 em{font-style:normal;color:#FF9ECF;text-shadow:0 0 18px rgba(255,158,207,.6)}
     <path d="M66 136 Q64 120 70 108" stroke="#FFD2A6" stroke-width="7" stroke-linecap="round" fill="none" opacity=".7"/>
     <path d="M126 40 q6 -16 22 -20 q-2 16 -20 22 Z" fill="#5E9A4E"/>
     <path d="M124 44 q0 -8 4 -12" stroke="#6B4436" stroke-width="3" stroke-linecap="round" fill="none"/>
-    <path d="M44 112 Q44 40 120 38 Q196 40 196 112 Q160 94 120 94 Q80 94 44 112 Z" fill="#7A4FD6"/>
-    <path d="M120 38 Q196 40 196 112 Q182 104 168 100 Q172 56 120 38 Z" fill="#6440BC"/>
-    <path d="M190 104 Q212 122 204 150 Q196 132 182 124 Z" fill="#7A4FD6"/>
-    <path d="M192 108 Q216 108 218 134 Q204 124 186 120 Z" fill="#6440BC"/>
-    <circle cx="86" cy="62" r="3" fill="#FFC2E3"/><circle cx="118" cy="54" r="3" fill="#FFFFFF"/><circle cx="150" cy="62" r="3" fill="#FFC2E3"/><circle cx="104" cy="76" r="2.5" fill="#FFFFFF"/><circle cx="140" cy="78" r="2.5" fill="#FFFFFF"/>
+    <path d="M44 112 Q44 40 120 38 Q196 40 196 112 Q160 94 120 94 Q80 94 44 112 Z" fill="#9B2F3C"/>
+    <path d="M120 38 Q196 40 196 112 Q182 104 168 100 Q172 56 120 38 Z" fill="#7A2230"/>
+    <path d="M190 104 Q212 122 204 150 Q196 132 182 124 Z" fill="#9B2F3C"/>
+    <path d="M192 108 Q216 108 218 134 Q204 124 186 120 Z" fill="#7A2230"/>
+    <circle cx="86" cy="62" r="3" fill="#FFC98A"/><circle cx="118" cy="54" r="3" fill="#FFFFFF"/><circle cx="150" cy="62" r="3" fill="#FFC98A"/><circle cx="104" cy="76" r="2.5" fill="#FFFFFF"/><circle cx="140" cy="78" r="2.5" fill="#FFFFFF"/>
     <circle cx="58" cy="104" r="5" fill="#F4C65A"/><circle cx="78" cy="98" r="5" fill="#F4C65A"/><circle cx="99" cy="95" r="5" fill="#F4C65A"/><circle cx="120" cy="94" r="5" fill="#F4C65A"/><circle cx="141" cy="95" r="5" fill="#F4C65A"/><circle cx="162" cy="98" r="5" fill="#F4C65A"/><circle cx="182" cy="104" r="5" fill="#F4C65A"/>
     <circle cx="48" cy="132" r="8" fill="none" stroke="#F4C65A" stroke-width="3.5"/>
     <circle cx="100" cy="126" r="16" fill="#FFFDF8"/><circle cx="140" cy="126" r="16" fill="#FFFDF8"/>
@@ -140,9 +140,9 @@ h1 em{font-style:normal;color:#FF9ECF;text-shadow:0 0 18px rgba(255,158,207,.6)}
   <path d="M104 176 Q108 166 118 164" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none" opacity=".9"/>
   <path d="M124 186 l2 -5 2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 Z" fill="#FFFFFF"/>
   <circle cx="92" cy="196" r="7" fill="#6B4436"/><circle cx="148" cy="196" r="7" fill="#6B4436"/>
-  <path d="M60 192 l2 -6 2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 Z" fill="#FFC2E3"/>
+  <path d="M60 192 l2 -6 2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 Z" fill="#FFC98A"/>
   <path d="M180 186 l1.6 -5 1.6 5 5 1.6 -5 1.6 -1.6 5 -1.6 -5 -5 -1.6 Z" fill="#FFFFFF"/>
-  <path d="M200 70 l1.6 -5 1.6 5 5 1.6 -5 1.6 -1.6 5 -1.6 -5 -5 -1.6 Z" fill="#FFC2E3"/>
+  <path d="M200 70 l1.6 -5 1.6 5 5 1.6 -5 1.6 -1.6 5 -1.6 -5 -5 -1.6 Z" fill="#FFC98A"/>
 </svg></div>
   <p class="lead">Выбери 3 слова, которые лучше всего описывают твой 2026, — и я нагадаю, каким новогодним персонажем ты встретишь 2027.</p>
   <div class="cloud" id="cloud" role="group" aria-label="Слова про твой год"></div>
@@ -164,11 +164,11 @@ h1 em{font-style:normal;color:#FF9ECF;text-shadow:0 0 18px rgba(255,158,207,.6)}
 <section class="screen think" id="sThink" aria-live="polite">
   <div class="orbit" aria-hidden="true"><svg class="m" aria-hidden="true" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="mBall" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#E9D9FF"/><stop offset="1" stop-color="#B58CF2"/></radialGradient>
-    <radialGradient id="mGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFC2E3" stop-opacity=".9"/><stop offset="1" stop-color="#FFC2E3" stop-opacity="0"/></radialGradient>
-    <filter id="mGrain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .18"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <radialGradient id="mBall2" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#FFE3B8"/><stop offset="1" stop-color="#E0894A"/></radialGradient>
+    <radialGradient id="mGlow2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFC98A" stop-opacity=".9"/><stop offset="1" stop-color="#FFC98A" stop-opacity="0"/></radialGradient>
+    <filter id="mGrain2"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .18"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/></filter>
   </defs>
-  <ellipse cx="120" cy="228" rx="72" ry="8" fill="#0A1450" opacity=".35"/>
+  <ellipse cx="120" cy="228" rx="72" ry="8" fill="#000000" opacity=".35"/>
   <g>
     <circle cx="120" cy="120" r="74" fill="#F59A3C"/>
     <path d="M120 46 A74 74 0 0 1 120 194 Q176 120 120 46 Z" fill="#E4832B"/>
@@ -176,11 +176,11 @@ h1 em{font-style:normal;color:#FF9ECF;text-shadow:0 0 18px rgba(255,158,207,.6)}
     <path d="M66 136 Q64 120 70 108" stroke="#FFD2A6" stroke-width="7" stroke-linecap="round" fill="none" opacity=".7"/>
     <path d="M126 40 q6 -16 22 -20 q-2 16 -20 22 Z" fill="#5E9A4E"/>
     <path d="M124 44 q0 -8 4 -12" stroke="#6B4436" stroke-width="3" stroke-linecap="round" fill="none"/>
-    <path d="M44 112 Q44 40 120 38 Q196 40 196 112 Q160 94 120 94 Q80 94 44 112 Z" fill="#7A4FD6"/>
-    <path d="M120 38 Q196 40 196 112 Q182 104 168 100 Q172 56 120 38 Z" fill="#6440BC"/>
-    <path d="M190 104 Q212 122 204 150 Q196 132 182 124 Z" fill="#7A4FD6"/>
-    <path d="M192 108 Q216 108 218 134 Q204 124 186 120 Z" fill="#6440BC"/>
-    <circle cx="86" cy="62" r="3" fill="#FFC2E3"/><circle cx="118" cy="54" r="3" fill="#FFFFFF"/><circle cx="150" cy="62" r="3" fill="#FFC2E3"/><circle cx="104" cy="76" r="2.5" fill="#FFFFFF"/><circle cx="140" cy="78" r="2.5" fill="#FFFFFF"/>
+    <path d="M44 112 Q44 40 120 38 Q196 40 196 112 Q160 94 120 94 Q80 94 44 112 Z" fill="#9B2F3C"/>
+    <path d="M120 38 Q196 40 196 112 Q182 104 168 100 Q172 56 120 38 Z" fill="#7A2230"/>
+    <path d="M190 104 Q212 122 204 150 Q196 132 182 124 Z" fill="#9B2F3C"/>
+    <path d="M192 108 Q216 108 218 134 Q204 124 186 120 Z" fill="#7A2230"/>
+    <circle cx="86" cy="62" r="3" fill="#FFC98A"/><circle cx="118" cy="54" r="3" fill="#FFFFFF"/><circle cx="150" cy="62" r="3" fill="#FFC98A"/><circle cx="104" cy="76" r="2.5" fill="#FFFFFF"/><circle cx="140" cy="78" r="2.5" fill="#FFFFFF"/>
     <circle cx="58" cy="104" r="5" fill="#F4C65A"/><circle cx="78" cy="98" r="5" fill="#F4C65A"/><circle cx="99" cy="95" r="5" fill="#F4C65A"/><circle cx="120" cy="94" r="5" fill="#F4C65A"/><circle cx="141" cy="95" r="5" fill="#F4C65A"/><circle cx="162" cy="98" r="5" fill="#F4C65A"/><circle cx="182" cy="104" r="5" fill="#F4C65A"/>
     <circle cx="48" cy="132" r="8" fill="none" stroke="#F4C65A" stroke-width="3.5"/>
     <circle cx="100" cy="126" r="16" fill="#FFFDF8"/><circle cx="140" cy="126" r="16" fill="#FFFDF8"/>
@@ -191,22 +191,22 @@ h1 em{font-style:normal;color:#FF9ECF;text-shadow:0 0 18px rgba(255,158,207,.6)}
     <ellipse cx="84" cy="150" rx="9" ry="5.5" fill="#F07C7C" opacity=".65"/><ellipse cx="156" cy="150" rx="9" ry="5.5" fill="#F07C7C" opacity=".65"/>
     <path d="M110 152 Q120 160 132 150" stroke="#4A2E26" stroke-width="4" stroke-linecap="round" fill="none"/>
   </g>
-  <circle class="mglow" cx="120" cy="190" r="56" fill="url(#mGlow)"/>
+  <circle class="mglow" cx="120" cy="190" r="56" fill="url(#mGlow2)"/>
   <path d="M70 168 Q74 190 90 196" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
   <path d="M170 168 Q166 190 150 196" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
   <path d="M96 214 L144 214 L152 226 L88 226 Z" fill="#B9874F"/>
   <rect x="86" y="222" width="68" height="8" rx="3" fill="#9A6A38"/>
-  <circle cx="120" cy="188" r="30" fill="url(#mBall)"/>
+  <circle cx="120" cy="188" r="30" fill="url(#mBall2)"/>
   <path d="M104 176 Q108 166 118 164" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none" opacity=".9"/>
   <path d="M124 186 l2 -5 2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 Z" fill="#FFFFFF"/>
   <circle cx="92" cy="196" r="7" fill="#6B4436"/><circle cx="148" cy="196" r="7" fill="#6B4436"/>
-  <path d="M60 192 l2 -6 2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 Z" fill="#FFC2E3"/>
+  <path d="M60 192 l2 -6 2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 Z" fill="#FFC98A"/>
   <path d="M180 186 l1.6 -5 1.6 5 5 1.6 -5 1.6 -1.6 5 -1.6 -5 -5 -1.6 Z" fill="#FFFFFF"/>
-  <path d="M200 70 l1.6 -5 1.6 5 5 1.6 -5 1.6 -1.6 5 -1.6 -5 -5 -1.6 Z" fill="#FFC2E3"/>
+  <path d="M200 70 l1.6 -5 1.6 5 5 1.6 -5 1.6 -1.6 5 -1.6 -5 -5 -1.6 Z" fill="#FFC98A"/>
 </svg>
-    <span><svg width="26" height="26" viewBox="-12 -12 24 24"><path d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z" fill="#FF9ECF"/></svg></span>
+    <span><svg width="26" height="26" viewBox="-12 -12 24 24"><path d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z" fill="#FFC46B"/></svg></span>
     <span><svg width="20" height="20" viewBox="-12 -12 24 24"><path d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z" fill="#E8564B"/></svg></span>
-    <span><svg width="16" height="16" viewBox="-12 -12 24 24"><path d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z" fill="#7FB069"/></svg></span>
+    <span><svg width="16" height="16" viewBox="-12 -12 24 24"><path d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z" fill="#FFE7B0"/></svg></span>
   </div>
   <p id="thinkText">Мандаринка смотрит в шар…</p>
 </section>
@@ -312,554 +312,74 @@ h1 em{font-style:normal;color:#FF9ECF;text-shadow:0 0 18px rgba(255,158,207,.6)}
 </section>
 <div class="toast" id="toast" role="status"></div>
 </main>
-<template id="art0"><svg viewBox="0 0 380 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Пробка от шампанского радостно подняла руки">
-        <defs>
-          <radialGradient id="bg1" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#F78BC0"/><stop offset="1" stop-color="#F26AAE"/></radialGradient>
-          <filter id="gr1"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.22"/></feComponentTransfer></filter>
-          <path id="st1" d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z"/>
-        </defs>
-        <rect width="380" height="340" fill="url(#bg1)"/>
-        <use href="#st1" x="70" y="70" fill="#F6C25B"/>
-        <use href="#st1" x="318" y="96" fill="#3E7D5A" transform="translate(318 96) scale(1.3) translate(-318 -96)"/>
-        <use href="#st1" x="60" y="250" fill="#FFF6E6"/>
-        <use href="#st1" x="300" y="270" fill="#F6C25B" transform="translate(300 270) scale(0.8) translate(-300 -270)"/>
-        <circle cx="110" cy="120" r="4" fill="#FFF6E6"/><circle cx="286" cy="60" r="5" fill="#FFF6E6"/><circle cx="276" cy="178" r="3.5" fill="#F6C25B"/>
-        <g transform="translate(40 50)">
-          <path d="M130 30 L127 16 M150 26 L150 10 M170 30 L173 16" stroke="#FFF6E6" stroke-width="5" stroke-linecap="round"/>
-          <ellipse cx="150" cy="246" rx="62" ry="10" fill="#C9787F" opacity="0.45"/>
-          <path d="M136 212 L132 236 M164 212 L169 236" stroke="#6B4436" stroke-width="7" stroke-linecap="round"/>
-          <ellipse cx="128" cy="238" rx="11" ry="6" fill="#6B4436"/><ellipse cx="173" cy="238" rx="11" ry="6" fill="#6B4436"/>
-          <path d="M120 150 Q94 132 88 104" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
-          <path d="M180 150 Q206 132 212 104" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
-          <circle cx="88" cy="100" r="8" fill="#6B4436"/><circle cx="212" cy="100" r="8" fill="#6B4436"/>
-          <rect x="116" y="118" width="68" height="98" rx="18" fill="#E7C08E"/>
-          <path d="M162 118 H166 Q184 118 184 136 V198 Q184 216 166 216 H162 Q176 168 162 118 Z" fill="#D6A873"/>
-          <rect x="110" y="176" width="80" height="40" rx="14" fill="#F4C65A"/>
-          <path d="M168 176 H176 Q190 176 190 190 V202 Q190 216 176 216 H168 Q180 196 168 176 Z" fill="#E3AE3E"/>
-          <path d="M122 184 Q150 196 178 208 M178 184 Q150 196 122 208" stroke="#D19A2E" stroke-width="3" stroke-linecap="round" fill="none"/>
-          <path d="M94 132 Q92 58 150 56 Q208 58 206 132 Q150 142 94 132 Z" fill="#F2D5A8"/>
-          <path d="M150 56 Q208 58 206 132 Q192 135 176 136 Q186 84 150 56 Z" fill="#E6C08C"/>
-          <path d="M114 96 Q120 74 142 66" stroke="#FFF6E6" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.8"/>
-          <circle cx="130" cy="104" r="17" fill="#FFFDF8"/><circle cx="170" cy="104" r="17" fill="#FFFDF8"/>
-          <circle cx="135" cy="99" r="9" fill="#3B2420"/><circle cx="175" cy="99" r="9" fill="#3B2420"/>
-          <circle cx="138" cy="95" r="3" fill="#FFFDF8"/><circle cx="178" cy="95" r="3" fill="#FFFDF8"/>
-          <ellipse cx="110" cy="126" rx="10" ry="6" fill="#F08C8C" opacity="0.6"/>
-          <ellipse cx="190" cy="126" rx="10" ry="6" fill="#F08C8C" opacity="0.6"/>
-          <ellipse cx="150" cy="146" rx="11" ry="13" fill="#4A2E26"/>
-          <ellipse cx="150" cy="152" rx="6" ry="5" fill="#E86B6B"/>
-        </g>
-        <rect width="380" height="340" filter="url(#gr1)" style="mix-blend-mode: multiply"/>
-      </svg></template>
-<template id="art1"><svg viewBox="0 0 380 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Мандариновая кожура спит на тёплой батарее зимней ночью">
-        <defs>
-          <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A82F7"/><stop offset="1" stop-color="#6F52E6"/></linearGradient>
-          <radialGradient id="gl2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFC46B" stop-opacity="0.75"/><stop offset="1" stop-color="#FFC46B" stop-opacity="0"/></radialGradient>
-          <filter id="gr2"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.28"/></feComponentTransfer></filter>
-          <path id="st2" d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z"/>
-        </defs>
-        <rect width="380" height="340" fill="url(#bg2)"/>
-        <path d="M20 40 L120 10 M210 60 L320 24 M260 110 L360 80" stroke="#C9D3FF" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/>
-        <use href="#st2" x="60" y="90" fill="#FFE6A8" transform="translate(60 90) scale(0.7) translate(-60 -90)"/>
-        <use href="#st2" x="330" y="150" fill="#FFE6A8"/>
-        <circle cx="100" cy="40" r="2.5" fill="#FFF6E6"/><circle cx="300" cy="44" r="2" fill="#FFF6E6"/><circle cx="40" cy="170" r="2" fill="#FFF6E6"/><circle cx="350" cy="230" r="2.5" fill="#FFF6E6"/>
-        <circle cx="190" cy="200" r="130" fill="url(#gl2)"/>
-        <path d="M0 300 Q90 278 190 292 T380 288 V340 H0 Z" fill="#E9EEFF"/>
-        <path d="M0 316 Q110 300 210 310 T380 306 V340 H0 Z" fill="#CBD4F2"/>
-        <g transform="translate(40 50)">
-          <path d="M132 64 q-10 -12 0 -24 q10 -12 0 -24" stroke="#FFF6E6" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.6"/>
-          <path d="M166 66 q-10 -12 0 -24 q10 -12 0 -24" stroke="#FFF6E6" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.45"/>
-          <text x="214" y="82" font-family="Nunito, sans-serif" font-weight="900" font-size="22" fill="#FFE6A8">z</text>
-          <text x="232" y="60" font-family="Nunito, sans-serif" font-weight="900" font-size="16" fill="#FFE6A8">z</text>
-          <rect x="56" y="160" width="188" height="80" rx="18" fill="#D8D2E4"/>
-          <rect x="68" y="152" width="22" height="88" rx="11" fill="#F6F0E6"/>
-          <rect x="98" y="152" width="22" height="88" rx="11" fill="#F6F0E6"/>
-          <rect x="128" y="152" width="22" height="88" rx="11" fill="#F6F0E6"/>
-          <rect x="158" y="152" width="22" height="88" rx="11" fill="#F6F0E6"/>
-          <rect x="188" y="152" width="22" height="88" rx="11" fill="#F6F0E6"/>
-          <rect x="218" y="152" width="22" height="88" rx="11" fill="#F6F0E6"/>
-          <path d="M214 150 C 240 154 250 178 238 200 C 232 210 236 220 246 222" stroke="#F59A3C" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <path d="M74 158 C 76 112 124 100 156 110 C 190 100 222 116 220 158 Q147 166 74 158 Z" fill="#FFE6BF"/>
-          <path d="M80 160 C 84 120 128 110 156 120 C 188 110 216 124 214 160 Q147 168 80 160 Z" fill="#F59A3C"/>
-          <path d="M150 120 C 188 110 216 124 214 160 Q197 163 180 163 C 188 136 172 122 150 120 Z" fill="#E4832B"/>
-          <circle cx="104" cy="132" r="2.5" fill="#E4832B"/><circle cx="186" cy="138" r="2.5" fill="#CF7020"/><circle cx="170" cy="126" r="2.5" fill="#CF7020"/>
-          <path d="M118 140 q9 8 18 0" stroke="#4A2E26" stroke-width="5" stroke-linecap="round" fill="none"/>
-          <path d="M156 140 q9 8 18 0" stroke="#4A2E26" stroke-width="5" stroke-linecap="round" fill="none"/>
-          <ellipse cx="113" cy="152" rx="9" ry="5.5" fill="#F07C7C" opacity="0.65"/>
-          <ellipse cx="181" cy="152" rx="9" ry="5.5" fill="#F07C7C" opacity="0.65"/>
-          <path d="M140 154 q6 5 12 0" stroke="#4A2E26" stroke-width="4" stroke-linecap="round" fill="none"/>
-          <path d="M88 156 Q70 160 66 176" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
-          <circle cx="66" cy="180" r="7" fill="#6B4436"/>
-        </g>
-        <rect width="380" height="340" filter="url(#gr2)" style="mix-blend-mode: multiply"/>
-      </svg></template>
-<template id="art2"><svg viewBox="0 0 380 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Кубик колбаски из оливье с майонезом машет рукой, рядом горошина">
-        <defs>
-          <radialGradient id="bg3" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#7FDDB5"/><stop offset="1" stop-color="#43BE8E"/></radialGradient>
-          <filter id="gr3"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.26"/></feComponentTransfer></filter>
-          <path id="st3" d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z"/>
-        </defs>
-        <rect width="380" height="340" fill="url(#bg3)"/>
-        <use href="#st3" x="64" y="64" fill="#F6C25B" transform="translate(64 64) scale(1.4) translate(-64 -64)"/>
-        <use href="#st3" x="320" y="80" fill="#FFF6E6"/>
-        <use href="#st3" x="44" y="230" fill="#F6C25B" transform="translate(44 230) scale(0.8) translate(-44 -230)"/>
-        <use href="#st3" x="336" y="236" fill="#3E7D5A" transform="translate(336 236) scale(1.2) translate(-336 -236)"/>
-        <path d="M100 30 Q190 70 290 30" stroke="#FFF6E6" stroke-width="2" fill="none" opacity="0.5"/>
-        <circle cx="130" cy="44" r="5" fill="#F6C25B"/><circle cx="170" cy="52" r="5" fill="#7FB069"/><circle cx="210" cy="52" r="5" fill="#F8B9C0"/><circle cx="250" cy="44" r="5" fill="#F6C25B"/>
-        <g transform="translate(30 50)">
-          <ellipse cx="160" cy="238" rx="100" ry="10" fill="#5E1A17" opacity="0.45"/>
-          <path d="M108 200 L104 228 M140 214 L142 232" stroke="#6B4436" stroke-width="7" stroke-linecap="round"/>
-          <ellipse cx="100" cy="230" rx="11" ry="6" fill="#6B4436"/><ellipse cx="146" cy="234" rx="11" ry="6" fill="#6B4436"/>
-          <path d="M90 160 Q66 150 58 124" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
-          <circle cx="57" cy="119" r="8" fill="#6B4436"/>
-          <path d="M150 72 L213 101 L150 129 L87 101 Z" fill="#F7C3C4" stroke="#F7C3C4" stroke-width="10" stroke-linejoin="round"/>
-          <path d="M87 101 L150 129 L150 213 L87 184 Z" fill="#EE9FA5" stroke="#EE9FA5" stroke-width="10" stroke-linejoin="round"/>
-          <path d="M150 129 L213 101 L213 184 L150 213 Z" fill="#DC8590" stroke="#DC8590" stroke-width="10" stroke-linejoin="round"/>
-          <circle cx="182" cy="140" r="4" fill="#FFE6E8"/><circle cx="198" cy="160" r="3" fill="#FFE6E8"/><circle cx="170" cy="178" r="3.5" fill="#FFE6E8"/><circle cx="196" cy="128" r="2.5" fill="#FFE6E8"/>
-          <path d="M118 92 C112 78 132 70 140 78 C146 64 168 68 166 82 C182 82 184 100 168 104 C160 112 128 112 118 104 C108 102 110 92 118 92 Z" fill="#FFF6E6"/>
-          <path d="M150 108 C160 110 166 106 168 104 C178 101 182 92 176 86 C176 96 164 100 150 108 Z" fill="#EADBC2"/>
-          <circle cx="106" cy="142" r="14" fill="#FFFDF8"/><circle cx="134" cy="153" r="14" fill="#FFFDF8"/>
-          <circle cx="110" cy="146" r="7.5" fill="#3B2420"/><circle cx="138" cy="157" r="7.5" fill="#3B2420"/>
-          <circle cx="112.5" cy="143" r="2.5" fill="#FFFDF8"/><circle cx="140.5" cy="154" r="2.5" fill="#FFFDF8"/>
-          <ellipse cx="94" cy="164" rx="7" ry="4.5" fill="#E5707A" opacity="0.7"/>
-          <ellipse cx="146" cy="176" rx="7" ry="4.5" fill="#E5707A" opacity="0.7"/>
-          <path d="M100 170 Q118 190 142 181 Z" fill="#4A2E26" stroke="#4A2E26" stroke-width="5" stroke-linejoin="round"/>
-          <rect x="114" y="177" width="9" height="8" rx="2" fill="#FFFDF8" transform="rotate(12 118 181)"/>
-          <circle cx="244" cy="206" r="21" fill="#7FB069"/>
-          <path d="M244 185 A21 21 0 0 1 265 206 A21 21 0 0 1 252 225 Q262 204 244 185 Z" fill="#6A9A57"/>
-          <path d="M232 196 q6 -6 12 -2" stroke="#FFF6E6" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7"/>
-          <circle cx="238" cy="205" r="5.5" fill="#FFFDF8"/><circle cx="252" cy="205" r="5.5" fill="#FFFDF8"/>
-          <circle cx="239.5" cy="206" r="3" fill="#3B2420"/><circle cx="253.5" cy="206" r="3" fill="#3B2420"/>
-          <path d="M240 217 q4 3 8 0" stroke="#3B2A2A" stroke-width="3" stroke-linecap="round" fill="none"/>
-          <ellipse cx="236" cy="213" rx="4" ry="2.5" fill="#E5707A" opacity="0.7"/><ellipse cx="256" cy="213" rx="4" ry="2.5" fill="#E5707A" opacity="0.7"/>
-          <use href="#st3" x="244" y="176" fill="#F6C25B" transform="translate(244 176) scale(0.8) translate(-244 -176)"/>
-        </g>
-        <rect width="380" height="340" filter="url(#gr3)" style="mix-blend-mode: multiply"/>
-      </svg></template>
-<template id="art3"><svg viewBox="0 0 380 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Хлопушка выстреливает конфетти и радуется">
-        <defs>
-          <linearGradient id="bg4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FD6D1"/><stop offset="1" stop-color="#36B3AE"/></linearGradient>
-          <filter id="gr4"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.28"/></feComponentTransfer></filter>
-          <clipPath id="cl4"><rect x="158" y="116" width="68" height="138" rx="18"/></clipPath>
-        </defs>
-        <rect width="380" height="340" fill="url(#bg4)"/>
-        <path d="M192 104 L150 40 M192 104 L192 26 M192 104 L236 38 M192 104 L120 72 M192 104 L266 70" stroke="#FFE6A8" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
-        <rect x="140" y="30" width="10" height="16" rx="2" fill="#F6C25B" transform="rotate(-25 145 38)"/>
-        <rect x="228" y="22" width="10" height="16" rx="2" fill="#F8B9C0" transform="rotate(30 233 30)"/>
-        <rect x="112" y="64" width="9" height="14" rx="2" fill="#7FB069" transform="rotate(15 116 71)"/>
-        <rect x="262" y="60" width="9" height="14" rx="2" fill="#E8564B" transform="rotate(-35 266 67)"/>
-        <circle cx="186" cy="20" r="6" fill="#FFF6E6"/><circle cx="160" cy="62" r="5" fill="#F8B9C0"/><circle cx="226" cy="66" r="5" fill="#F6C25B"/><circle cx="96" cy="40" r="4" fill="#FFF6E6"/><circle cx="292" cy="40" r="4" fill="#7FB069"/>
-        <ellipse cx="192" cy="282" rx="64" ry="9" fill="#101845" opacity="0.5"/>
-        <path d="M178 250 L174 276 M206 250 L210 276" stroke="#6B4436" stroke-width="7" stroke-linecap="round"/>
-        <ellipse cx="170" cy="278" rx="11" ry="6" fill="#6B4436"/><ellipse cx="214" cy="278" rx="11" ry="6" fill="#6B4436"/>
-        <path d="M160 190 Q134 178 128 152" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
-        <circle cx="128" cy="148" r="8" fill="#6B4436"/>
-        <path d="M224 196 Q248 206 256 184" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
-        <circle cx="257" cy="180" r="8" fill="#6B4436"/>
-        <g clip-path="url(#cl4)">
-          <rect x="158" y="116" width="68" height="138" fill="#E8564B"/>
-          <rect x="204" y="116" width="22" height="138" fill="#C9433A"/>
-          <path d="M150 156 L234 128 M150 200 L234 172 M150 244 L234 216" stroke="#FFF1DC" stroke-width="12" opacity="0.9"/>
-        </g>
-        <ellipse cx="192" cy="118" rx="36" ry="10" fill="#F4C65A"/>
-        <path d="M164 114 L160 100 M176 110 L174 96 M190 110 L190 94 M204 110 L206 96 M218 114 L222 100" stroke="#F4C65A" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="178" cy="166" r="13" fill="#FFFDF8"/><circle cx="206" cy="166" r="13" fill="#FFFDF8"/>
-        <circle cx="181" cy="169" r="7" fill="#3B2420"/><circle cx="209" cy="169" r="7" fill="#3B2420"/>
-        <circle cx="183" cy="166" r="2.5" fill="#FFFDF8"/><circle cx="211" cy="166" r="2.5" fill="#FFFDF8"/>
-        <ellipse cx="168" cy="188" rx="7" ry="4.5" fill="#FFB0B0" opacity="0.8"/><ellipse cx="216" cy="188" rx="7" ry="4.5" fill="#FFB0B0" opacity="0.8"/>
-        <path d="M181 192 Q192 210 203 192 Z" fill="#4A2E26" stroke="#4A2E26" stroke-width="4" stroke-linejoin="round"/>
-        <rect width="380" height="340" filter="url(#gr4)" style="mix-blend-mode: multiply"/>
-      </svg></template>
-<template id="art4"><svg viewBox="0 0 380 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Блестящая икринка сидит на бутерброде с маслом">
-        <defs>
-          <radialGradient id="bg5" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#A6D8FF"/><stop offset="1" stop-color="#6FBDF7"/></radialGradient>
-          <radialGradient id="eg5" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#FF9A5E"/><stop offset="1" stop-color="#D63B1F"/></radialGradient>
-          <filter id="gr5"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.24"/></feComponentTransfer></filter>
-          <path id="st5" d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z"/>
-        </defs>
-        <rect width="380" height="340" fill="url(#bg5)"/>
-        <use href="#st5" x="70" y="70" fill="#FFF6E6"/>
-        <use href="#st5" x="312" y="92" fill="#F6C25B"/>
-        <circle cx="300" cy="44" r="4" fill="#FFF6E6"/><circle cx="56" cy="160" r="3.5" fill="#F6C25B"/>
-        <ellipse cx="192" cy="290" rx="110" ry="10" fill="#4F6E47" opacity="0.35"/>
-        <rect x="88" y="236" width="208" height="48" rx="20" fill="#D9A56B"/>
-        <rect x="88" y="232" width="208" height="20" rx="10" fill="#EEC48E"/>
-        <rect x="114" y="222" width="156" height="20" rx="10" fill="#FBE6A2"/>
-        <path d="M134 178 Q114 168 108 146" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
-        <circle cx="107" cy="142" r="8" fill="#6B4436"/>
-        <path d="M250 182 Q272 186 276 204" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
-        <circle cx="277" cy="208" r="8" fill="#6B4436"/>
-        <circle cx="122" cy="214" r="17" fill="url(#eg5)"/><circle cx="117" cy="208" r="4" fill="#FFFDF8" opacity="0.7"/>
-        <circle cx="118" cy="216" r="2.5" fill="#3B2420"/><circle cx="127" cy="216" r="2.5" fill="#3B2420"/>
-        <circle cx="264" cy="212" r="15" fill="url(#eg5)"/><circle cx="259" cy="206" r="3.5" fill="#FFFDF8" opacity="0.7"/>
-        <circle cx="260" cy="214" r="2.5" fill="#3B2420"/><circle cx="268" cy="214" r="2.5" fill="#3B2420"/>
-        <circle cx="192" cy="166" r="62" fill="url(#eg5)"/>
-        <ellipse cx="166" cy="132" rx="20" ry="11" fill="#FFFDF8" opacity="0.65" transform="rotate(-30 166 132)"/>
-        <circle cx="216" cy="124" r="5" fill="#FFFDF8" opacity="0.7"/>
-        <circle cx="174" cy="168" r="15" fill="#FFFDF8"/><circle cx="210" cy="168" r="15" fill="#FFFDF8"/>
-        <circle cx="177" cy="171" r="8" fill="#3B2420"/><circle cx="213" cy="171" r="8" fill="#3B2420"/>
-        <circle cx="180" cy="167" r="3" fill="#FFFDF8"/><circle cx="216" cy="167" r="3" fill="#FFFDF8"/>
-        <ellipse cx="160" cy="192" rx="8" ry="5" fill="#FFB0A0" opacity="0.8"/><ellipse cx="224" cy="192" rx="8" ry="5" fill="#FFB0A0" opacity="0.8"/>
-        <path d="M184 196 Q192 206 200 196" stroke="#4A2E26" stroke-width="4" stroke-linecap="round" fill="none"/>
-        <rect width="380" height="340" filter="url(#gr5)" style="mix-blend-mode: multiply"/>
-      </svg></template>
-<template id="art5"><svg viewBox="0 0 380 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Бенгальский огонь искрится и широко улыбается">
-        <defs>
-          <radialGradient id="bg6" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#F57A66"/><stop offset="1" stop-color="#E3483A"/></radialGradient>
-          <radialGradient id="gw6" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFD98A" stop-opacity="0.7"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>
-          <radialGradient id="co6" cx="42%" cy="38%" r="65%"><stop offset="0" stop-color="#FFF6D8"/><stop offset="1" stop-color="#F6C25B"/></radialGradient>
-          <filter id="gr6"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.26"/></feComponentTransfer></filter>
-          <path id="st6" d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z"/>
-        </defs>
-        <rect width="380" height="340" fill="url(#bg6)"/>
-        <circle cx="190" cy="148" r="110" fill="url(#gw6)"/>
-        <path d="M190 148 L190 38 M190 148 L268 70 M190 148 L300 148 M190 148 L112 70 M190 148 L80 148 M190 148 L134 54 M190 148 L246 54 M190 148 L94 104 M190 148 L286 104" stroke="#FFE6A8" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 8"/>
-        <use href="#st6" x="190" y="30" fill="#FFF6E6"/>
-        <use href="#st6" x="290" y="74" fill="#F6C25B"/>
-        <use href="#st6" x="84" y="82" fill="#F6C25B" transform="translate(84 82) scale(0.8) translate(-84 -82)"/>
-        <use href="#st6" x="318" y="160" fill="#FFF6E6" transform="translate(318 160) scale(0.7) translate(-318 -160)"/>
-        <use href="#st6" x="60" y="166" fill="#FFF6E6" transform="translate(60 166) scale(0.7) translate(-60 -166)"/>
-        <ellipse cx="190" cy="304" rx="40" ry="7" fill="#5E1A17" opacity="0.5"/>
-        <rect x="186" y="192" width="8" height="110" rx="4" fill="#A9ADB8"/>
-        <rect x="186" y="262" width="8" height="40" rx="4" fill="#7F8490"/>
-        <path d="M146 164 Q122 160 114 136" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
-        <circle cx="113" cy="132" r="8" fill="#6B4436"/>
-        <path d="M234 164 Q258 160 266 136" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
-        <circle cx="267" cy="132" r="8" fill="#6B4436"/>
-        <circle cx="190" cy="150" r="48" fill="url(#co6)"/>
-        <circle cx="174" cy="144" r="12" fill="#FFFDF8"/><circle cx="206" cy="144" r="12" fill="#FFFDF8"/>
-        <circle cx="176" cy="146" r="6.5" fill="#3B2420"/><circle cx="208" cy="146" r="6.5" fill="#3B2420"/>
-        <circle cx="178" cy="143" r="2.2" fill="#FFFDF8"/><circle cx="210" cy="143" r="2.2" fill="#FFFDF8"/>
-        <ellipse cx="164" cy="164" rx="6" ry="4" fill="#F08C6C" opacity="0.7"/><ellipse cx="216" cy="164" rx="6" ry="4" fill="#F08C6C" opacity="0.7"/>
-        <path d="M176 166 Q190 184 204 166 Z" fill="#4A2E26" stroke="#4A2E26" stroke-width="4" stroke-linejoin="round"/>
-        <rect width="380" height="340" filter="url(#gr6)" style="mix-blend-mode: multiply"/>
-      </svg></template>
-<template id="art6"><svg viewBox="0 0 380 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Последний кусок холодца на тарелке довольно ухмыляется">
-        <defs>
-          <radialGradient id="bg7" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#D9B8FF"/><stop offset="1" stop-color="#B98CF5"/></radialGradient>
-          <filter id="gr7"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.22"/></feComponentTransfer></filter>
-          <path id="st7" d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z"/>
-        </defs>
-        <rect width="380" height="340" fill="url(#bg7)"/>
-        <use href="#st7" x="72" y="66" fill="#F6C25B"/>
-        <use href="#st7" x="314" y="88" fill="#3E7D5A"/>
-        <circle cx="290" cy="40" r="4" fill="#FFF6E6"/><circle cx="96" cy="140" r="3.5" fill="#FFF6E6"/>
-        <path d="M100 170 q-8 10 0 20 M92 166 q-10 14 0 28 M280 170 q8 10 0 20 M288 166 q10 14 0 28" stroke="#FFF6E6" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
-        <ellipse cx="190" cy="276" rx="124" ry="26" fill="#C9787F" opacity="0.4"/>
-        <ellipse cx="190" cy="268" rx="120" ry="24" fill="#FFF6E6"/>
-        <ellipse cx="190" cy="266" rx="94" ry="16" fill="#F1E4D0"/>
-        <path d="M122 212 Q104 216 108 234" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
-        <circle cx="110" cy="238" r="8" fill="#6B4436"/>
-        <path d="M258 212 Q276 216 272 234" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
-        <circle cx="270" cy="238" r="8" fill="#6B4436"/>
-        <path d="M126 170 Q124 150 146 150 L234 148 Q258 150 256 172 L258 248 Q258 264 240 264 L140 264 Q122 264 122 248 Z" fill="#EBC27A"/>
-        <path d="M226 148 L234 148 Q258 150 256 172 L258 248 Q258 264 240 264 L232 264 Q246 206 226 148 Z" fill="#D9A85C"/>
-        <path d="M136 176 Q134 160 150 158" stroke="#FFF1CF" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.8"/>
-        <circle cx="160" cy="236" r="10" fill="#F08A3C"/><circle cx="160" cy="236" r="5" fill="#F7AE6A"/>
-        <path d="M222 232 q8 -12 16 -4 q-4 10 -16 4 Z M230 238 q10 -2 12 8 q-10 2 -12 -8 Z" fill="#5E9A4E"/>
-        <ellipse cx="196" cy="246" rx="7" ry="4" fill="#A9653A" opacity="0.7"/>
-        <circle cx="172" cy="190" r="14" fill="#FFFDF8"/><circle cx="208" cy="190" r="14" fill="#FFFDF8"/>
-        <circle cx="177" cy="193" r="7.5" fill="#3B2420"/><circle cx="213" cy="193" r="7.5" fill="#3B2420"/>
-        <circle cx="179" cy="190" r="2.5" fill="#FFFDF8"/><circle cx="215" cy="190" r="2.5" fill="#FFFDF8"/>
-        <path d="M157 186 Q172 172 187 186 Z" fill="#D9A85C"/><path d="M193 186 Q208 172 223 186 Z" fill="#D9A85C"/>
-        <ellipse cx="158" cy="208" rx="7" ry="4.5" fill="#F08C8C" opacity="0.6"/><ellipse cx="222" cy="208" rx="7" ry="4.5" fill="#F08C8C" opacity="0.6"/>
-        <path d="M180 214 Q194 222 206 208" stroke="#4A2E26" stroke-width="4" stroke-linecap="round" fill="none"/>
-        <rect width="380" height="340" filter="url(#gr7)" style="mix-blend-mode: multiply"/>
-      </svg></template>
-<template id="art7"><svg viewBox="0 0 380 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Шпротина выглядывает из банки среди своих">
-        <defs>
-          <radialGradient id="bg8" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#FFB39A"/><stop offset="1" stop-color="#FF8E6E"/></radialGradient>
-          <filter id="gr8"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.22"/></feComponentTransfer></filter>
-          <path id="st8" d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z"/>
-        </defs>
-        <rect width="380" height="340" fill="url(#bg8)"/>
-        <use href="#st8" x="66" y="60" fill="#FFF6E6"/>
-        <use href="#st8" x="320" y="70" fill="#E8564B" transform="translate(320 70) scale(0.9) translate(-320 -70)"/>
-        <circle cx="96" cy="120" r="4" fill="#FFF6E6"/><circle cx="300" cy="140" r="3.5" fill="#3E7D5A"/>
-        <rect x="236" y="96" width="96" height="70" rx="30" fill="#C7CAD3" transform="rotate(-28 284 131)"/>
-        <rect x="246" y="104" width="76" height="54" rx="24" fill="#DDE0E7" transform="rotate(-28 284 131)"/>
-        <ellipse cx="190" cy="292" rx="130" ry="10" fill="#9C6A1E" opacity="0.35"/>
-        <rect x="62" y="196" width="256" height="90" rx="40" fill="#B4B8C2"/>
-        <rect x="74" y="204" width="232" height="72" rx="34" fill="#B98535"/>
-        <ellipse cx="120" cy="238" rx="36" ry="12" fill="#C68A3A"/><ellipse cx="120" cy="234" rx="30" ry="6" fill="#9E6A26"/><circle cx="92" cy="236" r="2.5" fill="#3B2420"/>
-        <ellipse cx="262" cy="240" rx="36" ry="12" fill="#C68A3A"/><ellipse cx="262" cy="236" rx="30" ry="6" fill="#9E6A26"/><circle cx="292" cy="238" r="2.5" fill="#3B2420"/>
-        <ellipse cx="136" cy="262" rx="40" ry="11" fill="#D19447"/><circle cx="104" cy="262" r="2.5" fill="#3B2420"/>
-        <ellipse cx="246" cy="262" rx="40" ry="11" fill="#D19447"/><circle cx="278" cy="262" r="2.5" fill="#3B2420"/>
-        <ellipse cx="190" cy="186" rx="34" ry="66" fill="#D79A47"/>
-        <path d="M190 120 Q224 122 224 186 Q224 246 196 252 Q212 186 190 120 Z" fill="#B77A2E"/>
-        <path d="M168 150 Q164 186 172 224" stroke="#F0C27A" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.8"/>
-        <path d="M158 196 Q138 196 132 212 Q150 214 160 206 Z" fill="#B77A2E"/>
-        <path d="M222 196 Q242 196 248 212 Q230 214 220 206 Z" fill="#9E6A26"/>
-        <circle cx="178" cy="160" r="13" fill="#FFFDF8"/><circle cx="204" cy="160" r="13" fill="#FFFDF8"/>
-        <circle cx="181" cy="163" r="7" fill="#3B2420"/><circle cx="207" cy="163" r="7" fill="#3B2420"/>
-        <circle cx="183" cy="160" r="2.5" fill="#FFFDF8"/><circle cx="209" cy="160" r="2.5" fill="#FFFDF8"/>
-        <ellipse cx="168" cy="182" rx="6" ry="4" fill="#F08C6C" opacity="0.7"/><ellipse cx="214" cy="182" rx="6" ry="4" fill="#F08C6C" opacity="0.7"/>
-        <path d="M182 186 Q191 194 200 186" stroke="#4A2E26" stroke-width="4" stroke-linecap="round" fill="none"/>
-        <path d="M70 232 Q190 300 310 232" stroke="#C7CAD3" stroke-width="10" stroke-linecap="round" fill="none"/>
-        <rect width="380" height="340" filter="url(#gr8)" style="mix-blend-mode: multiply"/>
-      </svg></template>
-<template id="art8"><svg viewBox="0 0 380 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Стеклянный ёлочный огурец висит на нитке и смущённо улыбается">
-        <defs>
-          <linearGradient id="bg9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F78BC0"/><stop offset="1" stop-color="#F26AAE"/></linearGradient>
-          <filter id="gr9"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.28"/></feComponentTransfer></filter>
-          <path id="st9" d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z"/>
-        </defs>
-        <rect width="380" height="340" fill="url(#bg9)"/>
-        <path d="M0 40 Q120 70 220 40 T380 50" stroke="#2E7A52" stroke-width="16" stroke-linecap="round" fill="none" opacity="0.8"/>
-        <use href="#st9" x="76" y="120" fill="#FFE6A8"/>
-        <use href="#st9" x="306" y="180" fill="#FFE6A8" transform="translate(306 180) scale(0.8) translate(-306 -180)"/>
-        <circle cx="96" cy="230" r="2.5" fill="#FFF6E6"/><circle cx="290" cy="100" r="2.5" fill="#FFF6E6"/><circle cx="320" cy="270" r="2" fill="#FFF6E6"/><circle cx="60" cy="290" r="2" fill="#FFF6E6"/>
-        <path d="M190 44 L190 68" stroke="#FFF6E6" stroke-width="2.5"/>
-        <circle cx="190" cy="66" r="5" fill="none" stroke="#F4C65A" stroke-width="3"/>
-        <rect x="176" y="70" width="28" height="18" rx="5" fill="#F4C65A"/>
-        <path d="M176 76 H204" stroke="#D19A2E" stroke-width="2"/>
-        <path d="M148 140 Q122 150 120 174" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
-        <circle cx="120" cy="178" r="8" fill="#6B4436"/>
-        <path d="M232 150 Q252 164 250 186" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
-        <circle cx="250" cy="190" r="8" fill="#6B4436"/>
-        <ellipse cx="190" cy="180" rx="46" ry="96" fill="#6FAE5C"/>
-        <path d="M190 84 Q236 96 236 180 Q236 266 196 276 Q222 180 190 84 Z" fill="#4F8F43"/>
-        <ellipse cx="166" cy="170" rx="8" ry="56" fill="#FFFDF8" opacity="0.45"/>
-        <circle cx="178" cy="222" r="5" fill="#5A9A4A"/><circle cx="206" cy="240" r="4.5" fill="#3E7A36"/><circle cx="214" cy="112" r="4" fill="#3E7A36"/><circle cx="170" cy="252" r="4" fill="#5A9A4A"/><circle cx="210" cy="206" r="4" fill="#3E7A36"/>
-        <circle cx="176" cy="150" r="13" fill="#FFFDF8"/><circle cx="204" cy="150" r="13" fill="#FFFDF8"/>
-        <circle cx="174" cy="155" r="7" fill="#3B2420"/><circle cx="202" cy="155" r="7" fill="#3B2420"/>
-        <circle cx="176" cy="152" r="2.5" fill="#FFFDF8"/><circle cx="204" cy="152" r="2.5" fill="#FFFDF8"/>
-        <ellipse cx="164" cy="174" rx="9" ry="5.5" fill="#F08C8C" opacity="0.75"/><ellipse cx="214" cy="174" rx="9" ry="5.5" fill="#F08C8C" opacity="0.75"/>
-        <path d="M182 178 q4 4 8 0 q4 -4 8 0" stroke="#4A2E26" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-        <rect width="380" height="340" filter="url(#gr9)" style="mix-blend-mode: multiply"/>
-      </svg></template>
-<template id="art9"><svg viewBox="0 0 380 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Пульт от телевизора, за который тянут с двух сторон">
-        <defs>
-          <radialGradient id="bg10" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#FFAE70"/><stop offset="1" stop-color="#FF8A3D"/></radialGradient>
-          <filter id="gr10"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.24"/></feComponentTransfer></filter>
-          <path id="st10" d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z"/>
-        </defs>
-        <rect width="380" height="340" fill="url(#bg10)"/>
-        <use href="#st10" x="70" y="60" fill="#F6C25B"/>
-        <use href="#st10" x="316" y="64" fill="#FFF6E6"/>
-        <circle cx="300" cy="130" r="3.5" fill="#FFF6E6"/><circle cx="74" cy="280" r="3.5" fill="#F6C25B"/>
-        <path d="M110 150 q6 -6 12 0 M262 182 q6 -6 12 0 M104 200 q6 -6 12 0" stroke="#FFF6E6" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
-        <ellipse cx="190" cy="300" rx="62" ry="9" fill="#4F6E47" opacity="0.4"/>
-        <path d="M176 268 L172 292 M204 268 L208 292" stroke="#6B4436" stroke-width="7" stroke-linecap="round"/>
-        <ellipse cx="168" cy="294" rx="11" ry="6" fill="#6B4436"/><ellipse cx="212" cy="294" rx="11" ry="6" fill="#6B4436"/>
-        <path d="M0 176 Q80 166 146 178" stroke="#8A5A3E" stroke-width="12" stroke-linecap="round" fill="none"/>
-        <circle cx="148" cy="178" r="12" fill="#8A5A3E"/>
-        <path d="M380 206 Q300 198 234 210" stroke="#C48A5E" stroke-width="12" stroke-linecap="round" fill="none"/>
-        <circle cx="232" cy="210" r="12" fill="#C48A5E"/>
-        <rect x="150" y="70" width="80" height="200" rx="26" fill="#4A4556"/>
-        <path d="M206 70 H204 Q230 70 230 96 V244 Q230 270 204 270 H206 Q218 170 206 70 Z" fill="#363241"/>
-        <path d="M162 92 Q164 80 176 78" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.35"/>
-        <circle cx="176" cy="104" r="13" fill="#FFFDF8"/><circle cx="204" cy="104" r="13" fill="#FFFDF8"/>
-        <circle cx="179" cy="102" r="7" fill="#3B2420"/><circle cx="207" cy="102" r="7" fill="#3B2420"/>
-        <circle cx="181" cy="99" r="2.5" fill="#FFFDF8"/><circle cx="209" cy="99" r="2.5" fill="#FFFDF8"/>
-        <path d="M180 124 Q190 134 200 124" stroke="#FFFDF8" stroke-width="4" stroke-linecap="round" fill="none"/>
-        <circle cx="190" cy="152" r="9" fill="#E8564B"/>
-        <rect x="164" y="172" width="12" height="8" rx="3" fill="#E8564B"/><rect x="180" y="172" width="12" height="8" rx="3" fill="#7FB069"/><rect x="196" y="172" width="12" height="8" rx="3" fill="#F6C25B"/><rect x="212" y="172" width="8" height="8" rx="3" fill="#5B8BE0"/>
-        <circle cx="172" cy="200" r="6" fill="#E8E2D6"/><circle cx="190" cy="200" r="6" fill="#E8E2D6"/><circle cx="208" cy="200" r="6" fill="#E8E2D6"/>
-        <circle cx="172" cy="220" r="6" fill="#E8E2D6"/><circle cx="190" cy="220" r="6" fill="#E8E2D6"/><circle cx="208" cy="220" r="6" fill="#E8E2D6"/>
-        <circle cx="172" cy="240" r="6" fill="#E8E2D6"/><circle cx="190" cy="240" r="6" fill="#E8E2D6"/><circle cx="208" cy="240" r="6" fill="#E8E2D6"/>
-        <rect width="380" height="340" filter="url(#gr10)" style="mix-blend-mode: multiply"/>
-      </svg></template>
-<template id="art10"><svg viewBox="0 0 380 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Хрен моржовый в шапочке для плавания с моржовыми усами и клыками купается в проруби">
-        <defs>
-          <radialGradient id="bg11" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#B8EEF2"/><stop offset="1" stop-color="#5CC3D3"/></radialGradient>
-          <filter id="gr11"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.24"/></feComponentTransfer></filter>
-          <path id="sf11" d="M0 -9 V9 M-8 -4.5 L8 4.5 M-8 4.5 L8 -4.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-        </defs>
-        <rect width="380" height="340" fill="url(#bg11)"/>
-        <use href="#sf11" x="66" y="62"/>
-        <use href="#sf11" x="318" y="88"/>
-        <use href="#sf11" x="300" y="200" transform="translate(300 200) scale(0.7) translate(-300 -200)"/>
-        <use href="#sf11" x="58" y="180" transform="translate(58 180) scale(0.8) translate(-58 -180)"/>
-        <circle cx="110" cy="40" r="3" fill="#FFFFFF"/><circle cx="270" cy="40" r="3" fill="#FFFFFF"/>
-        <path d="M244 120 q10 -6 6 -16 M254 132 q12 -6 8 -18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
-        <ellipse cx="190" cy="286" rx="132" ry="30" fill="#F3FBFF"/>
-        <ellipse cx="190" cy="284" rx="108" ry="20" fill="#2F86AE"/>
-        <path d="M150 116 Q146 80 190 76 Q234 80 230 116 L222 232 Q214 266 190 276 Q166 266 158 232 Z" fill="#EFE2C6"/>
-        <path d="M200 77 Q234 82 230 116 L222 232 Q214 266 190 276 Q214 200 200 77 Z" fill="#D9C7A2"/>
-        <path d="M162 210 q14 4 26 0 M166 236 q12 4 22 0 M158 186 q16 4 30 0" stroke="#C4AD82" stroke-width="3" stroke-linecap="round" fill="none"/>
-        <path d="M160 200 q-10 4 -16 14 M222 214 q10 4 14 14" stroke="#C4AD82" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-        <path d="M172 70 q-20 -30 -10 -52 q18 20 14 50 Z" fill="#5E9A4E"/>
-        <path d="M190 66 q2 -36 20 -50 q8 26 -12 52 Z" fill="#6FAE5C"/>
-        <path d="M206 72 q20 -22 42 -22 q-8 22 -36 28 Z" fill="#5E9A4E"/>
-        <path d="M148 116 Q148 68 190 66 Q232 68 232 116 Q190 102 148 116 Z" fill="#E8564B"/>
-        <path d="M190 66 Q232 68 232 116 Q220 112 208 110 Q212 80 190 66 Z" fill="#C9433A"/>
-        <path d="M152 100 Q190 86 228 100" stroke="#FFF6E6" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M190 66 L190 92" stroke="#FFF6E6" stroke-width="5" stroke-linecap="round"/>
-        <path d="M150 162 Q124 150 116 122" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
-        <circle cx="115" cy="117" r="8" fill="#6B4436"/>
-        <path d="M228 168 Q252 176 254 196" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
-        <circle cx="254" cy="200" r="8" fill="#6B4436"/>
-        <circle cx="174" cy="134" r="14" fill="#FFFDF8"/><circle cx="206" cy="134" r="14" fill="#FFFDF8"/>
-        <circle cx="177" cy="137" r="7.5" fill="#3B2420"/><circle cx="209" cy="137" r="7.5" fill="#3B2420"/>
-        <circle cx="179.5" cy="134" r="2.5" fill="#FFFDF8"/><circle cx="211.5" cy="134" r="2.5" fill="#FFFDF8"/>
-        <ellipse cx="160" cy="154" rx="7" ry="4.5" fill="#F08C8C" opacity="0.7"/><ellipse cx="220" cy="154" rx="7" ry="4.5" fill="#F08C8C" opacity="0.7"/>
-        <path d="M178 170 L176 204 Q180 210 184 202 L186 170 Z" fill="#FFFDF8"/>
-        <path d="M194 170 L196 202 Q200 210 204 204 L202 170 Z" fill="#FFFDF8"/>
-        <path d="M164 160 Q170 150 182 154 Q190 148 198 154 Q210 150 216 160 Q216 174 204 172 Q196 178 190 172 Q184 178 176 172 Q164 174 164 160 Z" fill="#8A6E5A"/>
-        <path d="M170 164 q-6 4 -12 2 M210 164 q6 4 12 2" stroke="#6E5444" stroke-width="2" stroke-linecap="round" fill="none"/>
-        <path d="M70 288 Q190 334 310 288 Q298 312 190 316 Q82 312 70 288 Z" fill="#F3FBFF"/>
-        <path d="M120 284 q14 6 28 0 M232 284 q14 6 28 0" stroke="#7CC4E0" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-        <rect width="380" height="340" filter="url(#gr11)" style="mix-blend-mode: multiply"/>
-      </svg></template>
-<template id="art11"><svg viewBox="0 0 380 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Баба-Ёлка: ёлка в платке на куриных ногах держит гирлянду">
-<defs>
-<radialGradient id="sb1" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#DCCBFF"/><stop offset="1" stop-color="#A68BF2"/></radialGradient>
-<filter id="sg1"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.24"/></feComponentTransfer></filter>
-<path id="ss1" d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z"/>
-</defs>
-<rect width="380" height="340" fill="url(#sb1)"/>
-<use href="#ss1" x="62" y="62" fill="#FFF6E6"/><use href="#ss1" x="322" y="74" fill="#F8B9C0"/><use href="#ss1" x="330" y="230" fill="#FFF6E6" transform="translate(330 230) scale(.7) translate(-330 -230)"/>
-<circle cx="96" cy="140" r="3.5" fill="#FFF6E6"/><circle cx="292" cy="150" r="3" fill="#FFF6E6"/>
-<ellipse cx="190" cy="312" rx="96" ry="9" fill="#5B43A8" opacity=".4"/>
-<path d="M172 276 L164 304 M164 304 L150 310 M164 304 L162 316 M164 304 L176 312" stroke="#F0A23C" stroke-width="6" stroke-linecap="round" fill="none"/>
-<path d="M208 276 L216 304 M216 304 L204 312 M216 304 L218 316 M216 304 L230 310" stroke="#F0A23C" stroke-width="6" stroke-linecap="round" fill="none"/>
-<rect x="176" y="258" width="28" height="22" rx="5" fill="#8A5A3E"/>
-<path d="M190 156 L284 262 L96 262 Z" fill="#3E8C5A" stroke="#3E8C5A" stroke-width="12" stroke-linejoin="round"/>
-<path d="M190 156 L284 262 L190 262 Z" fill="#2F7048" stroke="#2F7048" stroke-width="12" stroke-linejoin="round"/>
-<path d="M190 108 L262 202 L118 202 Z" fill="#46995F" stroke="#46995F" stroke-width="12" stroke-linejoin="round"/>
-<path d="M190 108 L262 202 L190 202 Z" fill="#357A4E" stroke="#357A4E" stroke-width="12" stroke-linejoin="round"/>
-<path d="M104 238 Q150 252 190 236 Q232 222 276 240" stroke="#3B2420" stroke-width="2" fill="none"/>
-<circle cx="122" cy="245" r="5" fill="#F6C25B"/><circle cx="152" cy="247" r="5" fill="#E8564B"/><circle cx="182" cy="239" r="5" fill="#FFF6E6"/><circle cx="214" cy="231" r="5" fill="#F8B9C0"/><circle cx="246" cy="232" r="5" fill="#F6C25B"/><circle cx="270" cy="238" r="5" fill="#E8564B"/>
-<path d="M126 190 Q100 196 80 176" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
-<circle cx="78" cy="172" r="8" fill="#6B4436"/>
-<path d="M78 172 Q60 140 84 118 Q100 104 92 84" stroke="#3B2420" stroke-width="2" fill="none"/>
-<circle cx="66" cy="150" r="5" fill="#F6C25B"/><circle cx="76" cy="124" r="5" fill="#E8564B"/><circle cx="96" cy="100" r="5" fill="#FFF6E6"/>
-<path d="M254 196 Q278 200 280 222" stroke="#6B4436" stroke-width="7" stroke-linecap="round" fill="none"/>
-<circle cx="280" cy="226" r="8" fill="#6B4436"/>
-<path d="M142 136 Q140 60 190 54 Q240 60 238 136 L210 192 L190 198 L170 192 Z" fill="#E8564B"/>
-<path d="M190 54 Q240 60 238 136 L210 192 L196 196 Q228 120 190 54 Z" fill="#C9433A"/>
-<circle cx="164" cy="84" r="4" fill="#FFF6E6"/><circle cx="190" cy="72" r="4" fill="#FFF6E6"/><circle cx="216" cy="84" r="4" fill="#FFF6E6"/><circle cx="152" cy="116" r="4" fill="#FFF6E6"/><circle cx="228" cy="116" r="4" fill="#FFF6E6"/>
-<path d="M176 196 L162 214 L184 204 Z M204 196 L218 214 L196 204 Z" fill="#C9433A"/>
-<ellipse cx="190" cy="148" rx="34" ry="40" fill="#5FB07A"/>
-<path d="M174 130 Q180 124 186 130 M194 130 Q200 124 206 130" stroke="#24502F" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-<circle cx="179" cy="142" r="11" fill="#FFFDF8"/><circle cx="203" cy="142" r="11" fill="#FFFDF8"/>
-<circle cx="181" cy="144" r="6" fill="#3B2420"/><circle cx="205" cy="144" r="6" fill="#3B2420"/>
-<circle cx="183" cy="141" r="2" fill="#FFFDF8"/><circle cx="207" cy="141" r="2" fill="#FFFDF8"/>
-<path d="M188 148 Q206 152 224 178 Q218 188 206 180 Q194 166 184 160 Z" fill="#2F7048"/>
-<circle cx="214" cy="176" r="3" fill="#24502F"/>
-<ellipse cx="168" cy="162" rx="6" ry="4" fill="#F08C8C" opacity=".7"/>
-<path d="M176 172 Q186 180 198 174" stroke="#3B2420" stroke-width="4" stroke-linecap="round" fill="none"/>
-<rect x="184" y="175" width="7" height="8" rx="2" fill="#FFFDF8"/>
-<rect width="380" height="340" filter="url(#sg1)" style="mix-blend-mode:multiply"/>
-</svg></template>
-<template id="art12"><svg viewBox="0 0 380 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Кощей Бессонный в короне с синяками под глазами сидит ночью за ноутбуком с кружкой кофе">
-<defs>
-<radialGradient id="sb2" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#5BA8A4"/><stop offset="1" stop-color="#24605F"/></radialGradient>
-<radialGradient id="sl2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#CFF5FF" stop-opacity=".7"/><stop offset="1" stop-color="#CFF5FF" stop-opacity="0"/></radialGradient>
-<filter id="sg2"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.28"/></feComponentTransfer></filter>
-</defs>
-<rect width="380" height="340" fill="url(#sb2)"/>
-<path d="M316 56 A26 26 0 1 0 340 92 A20 20 0 1 1 316 56 Z" fill="#FFF1C2"/>
-<circle cx="70" cy="50" r="2.5" fill="#FFF6E6"/><circle cx="120" cy="80" r="2" fill="#FFF6E6"/><circle cx="260" cy="40" r="2" fill="#FFF6E6"/><circle cx="50" cy="150" r="2" fill="#FFF6E6"/>
-<text x="54" y="112" font-family="Nunito, sans-serif" font-weight="900" font-size="26" fill="#FFF6E6" opacity=".85">3:07</text>
-<ellipse cx="190" cy="314" rx="120" ry="9" fill="#123A3A" opacity=".5"/>
-<circle cx="190" cy="220" r="110" fill="url(#sl2)"/>
-<path d="M150 314 Q156 236 190 222 Q224 236 230 314 Z" fill="#2B2440"/>
-<path d="M190 222 Q224 236 230 314 L204 314 Q212 250 190 222 Z" fill="#1E1930"/>
-<path d="M160 250 Q134 262 128 282" stroke="#D9E4C8" stroke-width="7" stroke-linecap="round" fill="none"/>
-<path d="M220 250 Q246 262 252 282" stroke="#D9E4C8" stroke-width="7" stroke-linecap="round" fill="none"/>
-<path d="M112 282 L268 282 L258 300 L122 300 Z" fill="#A9ADB8"/>
-<rect x="128" y="226" width="124" height="58" rx="8" fill="#7F8490"/>
-<rect x="136" y="233" width="108" height="44" rx="4" fill="#CFF5FF"/>
-<path d="M146 244 H210 M146 254 H232 M146 264 H196" stroke="#7FB7C9" stroke-width="4" stroke-linecap="round"/>
-<path d="M272 262 h26 v30 q0 8 -8 8 h-10 q-8 0 -8 -8 Z" fill="#E8564B"/>
-<path d="M298 270 q12 0 12 9 q0 9 -12 9" stroke="#E8564B" stroke-width="5" fill="none"/>
-<path d="M280 254 q-6 -8 0 -16 M290 254 q-6 -8 0 -16" stroke="#FFF6E6" stroke-width="3" stroke-linecap="round" fill="none" opacity=".8"/>
-<ellipse cx="190" cy="158" rx="40" ry="54" fill="#DCE8CB"/>
-<path d="M200 106 Q230 116 230 158 Q230 204 196 212 Q218 160 200 106 Z" fill="#C5D4AE"/>
-<path d="M156 108 L162 80 L176 98 L190 74 L204 98 L218 80 L224 108 Z" fill="#F4C65A"/>
-<circle cx="190" cy="86" r="4" fill="#E8564B"/>
-<path d="M164 140 Q174 134 184 140 M196 140 Q206 134 216 140" stroke="#3B2420" stroke-width="3" stroke-linecap="round" fill="none"/>
-<circle cx="174" cy="154" r="13" fill="#FFFDF8"/><circle cx="206" cy="154" r="13" fill="#FFFDF8"/>
-<path d="M161 152 Q174 140 187 152 Z M193 152 Q206 140 219 152 Z" fill="#C5D4AE"/>
-<circle cx="174" cy="157" r="6.5" fill="#3B2420"/><circle cx="206" cy="157" r="6.5" fill="#3B2420"/>
-<circle cx="176" cy="155" r="2" fill="#FFFDF8"/><circle cx="208" cy="155" r="2" fill="#FFFDF8"/>
-<path d="M162 170 Q174 178 186 170 M194 170 Q206 178 218 170" stroke="#8E74C8" stroke-width="4" stroke-linecap="round" fill="none"/>
-<path d="M162 176 Q174 184 186 176 M194 176 Q206 184 218 176" stroke="#8E74C8" stroke-width="3" stroke-linecap="round" fill="none" opacity=".6"/>
-<path d="M180 194 Q190 188 200 194" stroke="#3B2420" stroke-width="4" stroke-linecap="round" fill="none"/>
-<rect width="380" height="340" filter="url(#sg2)" style="mix-blend-mode:multiply"/>
-</svg></template>
-<template id="art13"><svg viewBox="0 0 380 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Кот Баюн-Скроллер с золотой цепью лежит и смотрит в телефон">
-<defs>
-<radialGradient id="sb3" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#F9B3CF"/><stop offset="1" stop-color="#EE79A8"/></radialGradient>
-<radialGradient id="sl3" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E2F4FF" stop-opacity=".8"/><stop offset="1" stop-color="#E2F4FF" stop-opacity="0"/></radialGradient>
-<filter id="sg3"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.22"/></feComponentTransfer></filter>
-</defs>
-<rect width="380" height="340" fill="url(#sb3)"/>
-<text x="58" y="78" font-family="Nunito, sans-serif" font-weight="900" font-size="24" fill="#FFF6E6">z</text>
-<text x="78" y="56" font-family="Nunito, sans-serif" font-weight="900" font-size="18" fill="#FFF6E6" opacity=".8">z</text>
-<circle cx="310" cy="60" r="3" fill="#FFF6E6"/><circle cx="330" cy="120" r="2.5" fill="#FFF6E6"/><circle cx="50" cy="200" r="2.5" fill="#FFF6E6"/>
-<ellipse cx="190" cy="300" rx="140" ry="12" fill="#B84A7A" opacity=".4"/>
-<path d="M290 268 Q340 262 334 222 Q330 200 314 206" stroke="#7C86AE" stroke-width="16" stroke-linecap="round" fill="none"/>
-<path d="M312 214 L326 212" stroke="#5E6890" stroke-width="5" stroke-linecap="round"/>
-<path d="M70 276 Q62 214 120 196 Q190 180 262 200 Q312 216 306 276 Q300 300 190 302 Q76 300 70 276 Z" fill="#8A93B8"/>
-<path d="M230 190 Q312 212 306 276 Q300 300 240 302 Q296 250 230 190 Z" fill="#747EA6"/>
-<path d="M150 200 q8 18 0 34 M190 194 q8 20 0 38 M230 200 q8 18 0 34" stroke="#6C769C" stroke-width="7" stroke-linecap="round" fill="none"/>
-<circle cx="190" cy="212" r="100" fill="url(#sl3)"/>
-<path d="M128 150 L118 104 L154 128 Z" fill="#8A93B8"/><path d="M128 140 L124 116 L144 130 Z" fill="#F8B9C0"/>
-<path d="M232 128 L268 104 L258 150 Z" fill="#747EA6"/><path d="M240 130 L260 116 L256 140 Z" fill="#F8B9C0"/>
-<ellipse cx="192" cy="160" rx="72" ry="54" fill="#8A93B8"/>
-<path d="M210 108 Q264 120 264 160 Q262 202 214 212 Q246 160 210 108 Z" fill="#747EA6"/>
-<path d="M176 110 q4 12 0 22 M192 108 q4 14 0 24 M208 110 q4 12 0 22" stroke="#6C769C" stroke-width="5" stroke-linecap="round" fill="none"/>
-<circle cx="170" cy="156" r="17" fill="#FFFDF8"/><circle cx="214" cy="156" r="17" fill="#FFFDF8"/>
-<circle cx="172" cy="164" r="9" fill="#3B2420"/><circle cx="216" cy="164" r="9" fill="#3B2420"/>
-<circle cx="175" cy="160" r="3" fill="#FFFDF8"/><circle cx="219" cy="160" r="3" fill="#FFFDF8"/>
-<ellipse cx="150" cy="182" rx="9" ry="5.5" fill="#F08C8C" opacity=".7"/><ellipse cx="236" cy="182" rx="9" ry="5.5" fill="#F08C8C" opacity=".7"/>
-<path d="M188 178 L196 178 L192 184 Z" fill="#E86B8B"/>
-<path d="M192 184 Q186 192 180 188 M192 184 Q198 192 204 188" stroke="#3B2420" stroke-width="3" stroke-linecap="round" fill="none"/>
-<path d="M150 180 L118 176 M150 186 L120 190 M234 180 L266 176 M234 186 L264 190" stroke="#FFF6E6" stroke-width="2" stroke-linecap="round"/>
-<path d="M136 206 Q192 236 250 206" stroke="#F4C65A" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 11" fill="none"/>
-<rect x="162" y="222" width="58" height="84" rx="10" fill="#2B2440" transform="rotate(-8 191 264)"/>
-<rect x="168" y="230" width="46" height="66" rx="5" fill="#E2F4FF" transform="rotate(-8 191 264)"/>
-<path d="M176 246 h30 M176 258 h22 M176 270 h28" stroke="#9FC4DE" stroke-width="5" stroke-linecap="round" transform="rotate(-8 191 264)"/>
-<ellipse cx="156" cy="272" rx="15" ry="11" fill="#8A93B8"/><ellipse cx="226" cy="262" rx="15" ry="11" fill="#747EA6"/>
-<rect width="380" height="340" filter="url(#sg3)" style="mix-blend-mode:multiply"/>
-</svg></template>
-<template id="art14"><svg viewBox="0 0 380 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Емеля в наушниках сидит на печи с ноутбуком, рядом щука в ведре">
-<defs>
-<radialGradient id="sb4" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#FFC9A0"/><stop offset="1" stop-color="#FF8A3D"/></radialGradient>
-<filter id="sg4"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.22"/></feComponentTransfer></filter>
-<path id="ss4" d="M0 -10 L2.9 -4 9.5 -3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5 -3.1 -2.9 -4 Z"/>
-</defs>
-<rect width="380" height="340" fill="url(#sb4)"/>
-<use href="#ss4" x="60" y="56" fill="#FFF6E6"/><use href="#ss4" x="330" y="70" fill="#FFF6E6" transform="translate(330 70) scale(.8) translate(-330 -70)"/>
-<circle cx="300" cy="40" r="3" fill="#FFF6E6"/><circle cx="40" cy="120" r="3" fill="#FFF6E6"/>
-<ellipse cx="200" cy="318" rx="150" ry="10" fill="#B85A1E" opacity=".4"/>
-<rect x="252" y="112" width="38" height="84" rx="6" fill="#DDD3C6"/>
-<path d="M262 106 q-6 -12 2 -22 M280 106 q-6 -12 2 -22" stroke="#FFF6E6" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/>
-<rect x="70" y="190" width="230" height="124" rx="16" fill="#F3ECE2"/>
-<rect x="246" y="190" width="54" height="124" rx="16" fill="#DDD3C6"/>
-<path d="M116 314 V262 Q116 236 142 236 H170 Q196 236 196 262 V314 Z" fill="#5A3A2E"/>
-<path d="M126 314 V266 Q126 246 146 246 H166 Q186 246 186 266 V314 Z" fill="#F08A3C"/>
-<path d="M140 300 q16 -26 32 0 Z" fill="#F6C25B"/>
-<path d="M90 212 h40 M220 212 h40 M90 228 h20" stroke="#E6DCCF" stroke-width="4" stroke-linecap="round"/>
-<path d="M232 186 Q246 160 272 160" stroke="#3E6FCF" stroke-width="8" stroke-linecap="round" fill="none"/>
-<path d="M134 190 Q130 140 190 132 Q250 140 246 190 Z" fill="#D9473B"/>
-<path d="M190 132 Q250 140 246 190 L216 190 Q226 150 190 132 Z" fill="#B83A30"/>
-<path d="M176 134 L190 150 L204 134" stroke="#F6C25B" stroke-width="4" fill="none" stroke-linejoin="round"/>
-<path d="M140 168 Q124 176 132 188" stroke="#F2C9A0" stroke-width="7" stroke-linecap="round" fill="none"/>
-<rect x="142" y="168" width="96" height="10" rx="3" fill="#A9ADB8"/>
-<rect x="150" y="128" width="80" height="44" rx="6" fill="#7F8490" transform="rotate(-6 190 150)"/>
-<circle cx="190" cy="150" r="9" fill="#E8564B" transform="rotate(-6 190 150)"/>
-<path d="M184 144 L196 156" stroke="#FFFDF8" stroke-width="3" stroke-linecap="round"/>
-<circle cx="190" cy="100" r="36" fill="#F7CFA6"/>
-<path d="M210 66 Q226 80 226 100 Q226 128 202 136 Q216 100 210 66 Z" fill="#EDBB8C"/>
-<path d="M152 98 Q150 60 190 58 Q230 60 228 98 Q214 82 190 80 Q166 82 152 98 Z" fill="#F4C65A"/>
-<path d="M156 92 h68" stroke="#E0AE3E" stroke-width="2"/>
-<path d="M150 100 Q150 58 190 56 Q230 58 230 100" stroke="#3B2A2A" stroke-width="5" fill="none"/>
-<rect x="142" y="92" width="14" height="22" rx="6" fill="#3B2A2A"/><rect x="224" y="92" width="14" height="22" rx="6" fill="#3B2A2A"/>
-<circle cx="176" cy="104" r="11" fill="#FFFDF8"/><circle cx="204" cy="104" r="11" fill="#FFFDF8"/>
-<circle cx="178" cy="108" r="6" fill="#3B2420"/><circle cx="206" cy="108" r="6" fill="#3B2420"/>
-<circle cx="180" cy="105" r="2" fill="#FFFDF8"/><circle cx="208" cy="105" r="2" fill="#FFFDF8"/>
-<ellipse cx="166" cy="120" rx="7" ry="4" fill="#F08C8C" opacity=".75"/><ellipse cx="214" cy="120" rx="7" ry="4" fill="#F08C8C" opacity=".75"/>
-<path d="M182 122 Q190 128 198 122" stroke="#4A2E26" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-<path d="M304 314 L298 260 H352 L346 314 Z" fill="#8FA0B5"/><path d="M296 260 H354" stroke="#6F8096" stroke-width="6" stroke-linecap="round"/>
-<path d="M312 262 Q318 220 332 212 Q348 222 340 262 Z" fill="#8DB07A"/>
-<path d="M332 212 Q348 222 340 262 L330 262 Q340 232 332 212 Z" fill="#6F9460"/>
-<path d="M318 214 L322 200 L328 210 L334 198 L338 212 Z" fill="#F4C65A"/>
-<circle cx="324" cy="232" r="6" fill="#FFFDF8"/><circle cx="325" cy="233" r="3.2" fill="#3B2420"/>
-<path d="M318 248 q8 4 16 0" stroke="#3B2420" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-<rect width="380" height="340" filter="url(#sg4)" style="mix-blend-mode:multiply"/>
-</svg></template><script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+/* НОЧНАЯ ТЕМА: плёночная новогодняя ночь, тёплые огни, полароид */
+:root{--bg:#120B09;--ink:#2A1C16;--mute:#C9B4A2;--card:#F4EEE3;--line:rgba(255,230,200,.35);--accent:#F2A65A;--gold:#F2A65A}
+html{background:#120B09}
+body{background:radial-gradient(70% 45% at 90% 4%,rgba(255,150,70,.22),transparent 70%),radial-gradient(60% 40% at 0% 100%,rgba(190,60,50,.22),transparent 70%),#120B09 fixed;color:#F4EEE3}
+.bokeh{position:fixed;inset:0;pointer-events:none;z-index:0;filter:blur(7px);opacity:.55;background:
+radial-gradient(circle at 8% 22%,rgba(255,196,107,.55) 0 14px,transparent 15px),radial-gradient(circle at 92% 30%,rgba(255,154,91,.5) 0 20px,transparent 21px),
+radial-gradient(circle at 85% 62%,rgba(255,231,176,.4) 0 12px,transparent 13px),radial-gradient(circle at 12% 70%,rgba(255,154,91,.45) 0 18px,transparent 19px),
+radial-gradient(circle at 50% 96%,rgba(255,196,107,.4) 0 22px,transparent 23px),radial-gradient(circle at 70% 12%,rgba(255,231,176,.35) 0 10px,transparent 11px)}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:.09;mix-blend-mode:screen;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.lights{position:fixed;top:0;left:0;right:0;height:40px;pointer-events:none;z-index:3}
+.lights svg{position:absolute;inset:0;width:100%;height:100%}
+.lights i{position:absolute;top:12px;width:9px;height:13px;margin-left:-4px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 10px 3px var(--c),0 0 24px 6px color-mix(in srgb,var(--c) 40%,transparent);animation:bulb 2.4s ease-in-out infinite}
+.lights i:nth-child(odd){top:16px}.lights i:nth-child(4n){top:9px}
+@keyframes bulb{50%{opacity:.55;box-shadow:0 0 6px 1px var(--c)}}
+h1{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;font-size:clamp(40px,11vw,50px);line-height:1.02;color:#F4EEE3}
+h1 em{font-style:italic;color:#F2A65A;text-shadow:0 0 18px rgba(242,166,90,.55)}
+#t3{font-size:34px!important}
+.brand{color:#F2A65A}
+.hero .m{filter:drop-shadow(0 0 26px rgba(255,180,100,.35))}
+.lead,.note,.back,.count,.picked{color:var(--mute)}
+.w{color:#F4EEE3;border:1.5px solid rgba(255,230,200,.38);background:linear-gradient(135deg,rgba(255,235,210,.14),rgba(255,235,210,.03));box-shadow:0 0 14px rgba(var(--g),.28),inset 0 0 10px rgba(255,235,210,.08)}
+.w:nth-child(5n+1){--g:255,196,120}.w:nth-child(5n+2){--g:244,222,180}.w:nth-child(5n+3){--g:255,160,140}.w:nth-child(5n+4){--g:255,206,160}.w:nth-child(5n){--g:214,226,180}
+.w:hover{box-shadow:0 0 22px rgba(var(--g),.6)}
+.w[aria-pressed=true]{background:rgb(var(--g));color:#2A1C16;border-color:#FFF3DC;box-shadow:0 0 0 3px rgba(var(--g),.3),0 0 28px rgba(var(--g),.85)}
+.w[aria-pressed=true]::after{color:#FFF3DC;text-shadow:0 0 8px #FFC46B,0 0 14px #FFC46B}
+.dots i{border-color:rgba(255,230,200,.6)}.dots i.on{background:#F2A65A;border-color:#F2A65A;box-shadow:0 0 10px #FFC46B}
+.cta{background:#F2A65A;color:#2A1208;box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 24px rgba(242,166,90,.45)}
+.cta:disabled{background:rgba(255,235,210,.12);color:rgba(244,238,227,.55);box-shadow:none}
+.star{background:#EBD3A8;color:#2A1C16;box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 20px rgba(235,211,168,.35)}
+.ghost{border-color:rgba(255,230,200,.45);color:#F4EEE3}
+.think p{font-family:Caveat,cursive;color:#F4EEE3}
+.res{background:#F4EEE3;color:#2A1C16;border-radius:4px;padding:12px 12px 4px;transform:rotate(-1.2deg);box-shadow:0 24px 50px rgba(0,0,0,.6),0 0 60px rgba(255,180,90,.12)}
+#sPaid .res{transform:rotate(1deg)}
+.pic{background:#111;overflow:hidden}
+.pic img,.pick img{display:block;width:100%;height:100%;object-fit:cover}
+.res .body{padding:14px 8px 18px}
+.res h2{font-family:Caveat,cursive;font-size:40px;line-height:1;color:#2A1C16}
+.kicker{color:#8A5A3C}
+.chips span{background:transparent;border:1px solid #C9A98A;color:#6A4430;text-transform:lowercase}
+.res .pred{color:#4A3830}
+.wish{background:#EADFCC;color:#2A1C16}
+.doors h3{font-family:Caveat,cursive;color:#F4EEE3}
+.door{border-color:rgba(255,230,200,.3);background:linear-gradient(135deg,rgba(255,235,210,.1),rgba(255,235,210,.03));color:#F4EEE3}
+.door b{color:#F2A65A}
+.field label,.field>span{color:#F4EEE3}
+.field input,.field textarea{background:#F4EEE3;color:#2A1C16}
+.pick{border-radius:6px;aspect-ratio:380/340}.pick[aria-pressed=true]{border-color:#F2A65A;box-shadow:0 0 16px rgba(242,166,90,.75)}
+.picked b{color:#F4EEE3}
+.pay{background:rgba(255,235,210,.08);color:#F4EEE3;border-color:rgba(255,230,200,.45)}
+.toast{background:#F4EEE3;color:#2A1C16}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#F2A65A}
+</style>
+<script>
 {
 // ===== Настройки: впиши адрес своего бэкенда на Railway =====
 const API = window.API_URL || 'https://YOUR-APP.up.railway.app';
@@ -884,7 +404,7 @@ const C = [
  {n:'Кот Баюн-Скроллер',w:['телефон', 'рилсы', 'прокрастинация'],p:['Убаюкиваешь рилсами до утра. В 2027 найдётся занятие интереснее ленты.', 'Ходишь по цепи кругом — и всё в телефоне. В 2027 поднимешь глаза и увидишь кое-что важное.', 'Твои сказки будут слушать все: в 2027 у тебя появится своя аудитория.']},
  {n:'Емеля на удалёнке',w:['удалёнка', 'лень', 'созвоны'],p:['По щучьему велению — созвон без камеры. В 2027 всё будет делаться само. Ну почти.', 'Печь тёплая, Wi-Fi стабильный. В 2027 работа сама приедет к тебе на печь.', 'Год, когда лень окажется стратегией: сделаешь меньше, а получишь больше.']}
 ];
-const art = i => $('art'+i).innerHTML;
+const art = (i,t) => '<img src="cards/'+(t?'t/':'')+'c'+i+'.jpg" alt="" decoding="async">';
 const rint = n => Math.floor(Math.random()*n);
 const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=rint(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const show = id => { document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on', s.id===id)); window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}); };
@@ -952,7 +472,7 @@ $('again').addEventListener('click',()=>{ track('again'); buildCloud(); show('sS
 
 function buildGrid(){
   const g=$('grid'); g.textContent='';
-  C.forEach((c,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='pick'; b.setAttribute('aria-label',c.n); b.setAttribute('aria-pressed',String(i===giftChar)); b.innerHTML=art(i); b.addEventListener('click',()=>{ giftChar=i; haptic('sel'); buildGrid(); }); g.appendChild(b); });
+  C.forEach((c,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='pick'; b.setAttribute('aria-label',c.n); b.setAttribute('aria-pressed',String(i===giftChar)); b.innerHTML=art(i,1); b.addEventListener('click',()=>{ giftChar=i; haptic('sel'); buildGrid(); }); g.appendChild(b); });
   $('picked').textContent=''; const s=document.createElement('span'); s.textContent='Выбран: '; const bb=document.createElement('b'); bb.textContent=C[giftChar].n; $('picked').append(s,bb);
 }
 $('gift').addEventListener('click',()=>{ track('gift_open'); giftChar=result?result.i:0; buildGrid(); show('sGift'); });
@@ -998,7 +518,7 @@ $('frTry').addEventListener('click',()=>{ buildCloud(); show('sStart'); });
 // Запуск: тема Telegram и открытие подарка по ссылке ?startapp=g_<id>
 if (tg){
   tg.ready(); tg.expand();
-  try { tg.setHeaderColor('#172C8F'); tg.setBackgroundColor('#172C8F'); } catch(e){}
+  try { tg.setHeaderColor('#120B09'); tg.setBackgroundColor('#120B09'); } catch(e){}
 }
 const DOORS={wallpaper:'Обои-талисман с твоим персонажем почти готовы.',stickers:'Стикерпак твоего персонажа почти готов.',company:'Гадание для всей компании почти готово: добавишь Гадалку в чат, и она раздаст персонажей всем, кто захочет.'};
 let door='';
