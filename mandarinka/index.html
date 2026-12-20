@@ -243,6 +243,18 @@ h1 em{font-style:normal;color:#FF9ECF;text-shadow:0 0 18px rgba(255,158,207,.6)}
       <button class="ghost" id="story">В сторис</button>
     </div>
   </div>
+  <style>
+  .doors{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .doors h3{margin:4px 0 0;font-family:Caveat,cursive;font-weight:700;font-size:30px;color:#FFFFFF}
+  .door{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border-radius:16px;border:1.5px solid rgba(255,255,255,.35);background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05));color:#FFFFFF;font-weight:600;text-align:left;box-shadow:0 0 16px rgba(205,187,255,.25)}
+  .door b{white-space:nowrap;color:#FFC2E3;font-weight:700}
+  </style>
+  <div class="doors">
+    <h3>Ещё от Гадалки</h3>
+    <button class="door" data-door="wallpaper"><span>Обои-талисман с твоим персонажем на 2027</span><b>25 ★</b></button>
+    <button class="door" data-door="stickers"><span>Стикерпак твоего персонажа</span><b>50 ★</b></button>
+    <button class="door" data-door="company"><span>Гадание для всей компании в чате</span><b>50 ★</b></button>
+  </div>
 </section>
 
 <style>
@@ -290,7 +302,14 @@ h1 em{font-style:normal;color:#FF9ECF;text-shadow:0 0 18px rgba(255,158,207,.6)}
 <style>
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);width:min(400px,calc(100% - 32px));background:#3B2A2A;color:#FFFDF8;border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.4;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:transform .3s ease;z-index:5}
 .toast.on{transform:translate(-50%,0)}
+.toast:not(.on){visibility:hidden;transition:transform .3s ease,visibility 0s .3s}
 </style>
+<section class="screen" id="sDoor" aria-labelledby="tDoor">
+  <h1 id="tDoor" style="font-size:44px">Гадалка ещё колдует 🍊</h1>
+  <p class="lead" id="doorText"></p>
+  <button class="cta" id="doorYes">Да, напиши мне, когда будет готово</button>
+  <button class="ghost" id="doorBack">Вернуться к моему персонажу</button>
+</section>
 <div class="toast" id="toast" role="status"></div>
 </main>
 <template id="art0"><svg viewBox="0 0 380 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Пробка от шампанского радостно подняла руки">
@@ -878,6 +897,7 @@ async function api(path, body){
   if (!r.ok){ let d=''; try { d=(await r.json()).detail; } catch(e){} const err=new Error('api '+r.status); err.detail=typeof d==='string'?d:''; throw err; }
   return r.json();
 }
+function track(event, data){ if (!tg) return; try { fetch(API+'/api/event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({init_data:tg.initData,event,data:String(data==null?'':data)})}).catch(()=>{}); } catch(e){} }
 function needTg(){ if (tg) return true; toast('Эта кнопка работает внутри Telegram.'); return false; }
 
 function buildCloud(){
@@ -903,7 +923,7 @@ function decide(){
   return +top[rint(top.length)];
 }
 $('go').addEventListener('click',()=>{
-  const i=decide(), p=rint(3); result={i,p,words:picked.map(b=>b.textContent),pred:C[i].p[p]};
+  const i=decide(), p=rint(3); track('words'); track('result', i); result={i,p,words:picked.map(b=>b.textContent),pred:C[i].p[p]};
   show('sThink');
   const lines=['Мандаринка смотрит в шар…','Режем оливье…','Спрашиваем куранты…']; let k=0; $('thinkText').textContent=lines[0];
   const t=setInterval(()=>{ k++; if (k<lines.length) $('thinkText').textContent=lines[k]; },650);
@@ -917,25 +937,25 @@ function renderResult(){
 
 // Бесплатный шеринг своей карточки в любой чат
 $('share').addEventListener('click', async ()=>{
-  if (!needTg() || busy) return; busy=true;
+  if (!needTg() || busy) return; busy=true; track('share', result.i);
   try { const r=await api('/api/share',{char:result.i,pred:result.p}); tg.shareMessage(r.id, ok=>{ if (ok) haptic('success'); }); }
   catch(e){ toast('Не получилось подготовить карточку. Попробуй ещё раз.'); }
   finally { busy=false; }
 });
 // Сторис
 $('story').addEventListener('click', ()=>{
-  if (!needTg()) return;
+  if (!needTg()) return; track('story', result.i);
   const media=new URL('cards/c'+result.i+'.jpg', location.href).href;
   try { tg.shareToStory(media, {text:'Гадалка Мандаринка нагадала: в 2027 я — '+C[result.i].n+'. А ты?'}); } catch(e){ toast('Сторис недоступны в этой версии Telegram.'); }
 });
-$('again').addEventListener('click',()=>{ buildCloud(); show('sStart'); });
+$('again').addEventListener('click',()=>{ track('again'); buildCloud(); show('sStart'); });
 
 function buildGrid(){
   const g=$('grid'); g.textContent='';
   C.forEach((c,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='pick'; b.setAttribute('aria-label',c.n); b.setAttribute('aria-pressed',String(i===giftChar)); b.innerHTML=art(i); b.addEventListener('click',()=>{ giftChar=i; haptic('sel'); buildGrid(); }); g.appendChild(b); });
   $('picked').textContent=''; const s=document.createElement('span'); s.textContent='Выбран: '; const bb=document.createElement('b'); bb.textContent=C[giftChar].n; $('picked').append(s,bb);
 }
-$('gift').addEventListener('click',()=>{ giftChar=result?result.i:0; buildGrid(); show('sGift'); });
+$('gift').addEventListener('click',()=>{ track('gift_open'); giftChar=result?result.i:0; buildGrid(); show('sGift'); });
 $('backRes').addEventListener('click',()=>show('sResult'));
 
 // Платный подарок: счёт в Stars → после оплаты — подготовленное сообщение → выбор чата
@@ -951,7 +971,7 @@ async function sendGift(gid,name,wish){
 $('pay').addEventListener('click', async ()=>{
   if (!needTg() || busy) return;
   const name=$('fName').value.trim().slice(0,40), wish=$('fWish').value.trim().slice(0,300);
-  busy=true; $('pay').disabled=true;
+  busy=true; $('pay').disabled=true; track('gift_pay', $('fPromo').value.trim() ? 'promo' : '');
   const done=()=>{ busy=false; $('pay').disabled=false; };
   if (lastPaid){ await sendGift(lastPaid,name,wish); done(); return; }
   try {
@@ -980,7 +1000,21 @@ if (tg){
   tg.ready(); tg.expand();
   try { tg.setHeaderColor('#172C8F'); tg.setBackgroundColor('#172C8F'); } catch(e){}
 }
+const DOORS={wallpaper:'Обои-талисман с твоим персонажем почти готовы.',stickers:'Стикерпак твоего персонажа почти готов.',company:'Гадание для всей компании почти готово: добавишь Гадалку в чат, и она раздаст персонажей всем, кто захочет.'};
+let door='';
+document.querySelectorAll('.door').forEach(b=>b.addEventListener('click',()=>{
+  door=b.dataset.door; track('door', door); haptic('sel');
+  $('doorText').textContent=DOORS[door]+' Прислать тебе сообщение, как только появится? Ты будешь в числе первых.';
+  $('doorYes').disabled=false; $('doorYes').textContent='Да, напиши мне, когда будет готово';
+  show('sDoor');
+}));
+$('doorYes').addEventListener('click',()=>{
+  const done=()=>{ track('door_notify', door); $('doorYes').disabled=true; $('doorYes').textContent='Договорились! Напишу 🍊'; haptic('success'); };
+  if (tg && tg.requestWriteAccess){ try { tg.requestWriteAccess(ok=>{ if (ok) done(); else toast('Хорошо, без сообщений. Загляни сюда после праздников!'); }); } catch(e){ done(); } } else done();
+});
+$('doorBack').addEventListener('click',()=>show('sResult'));
 buildCloud();
+track('open', (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || '');
 const sp = tg && tg.initDataUnsafe ? tg.initDataUnsafe.start_param : null;
 if (sp && sp.startsWith('g_')){
   fetch(API+'/api/gift/'+encodeURIComponent(sp.slice(2))).then(r=>r.ok?r.json():null).then(g=>{
