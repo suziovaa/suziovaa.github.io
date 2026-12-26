@@ -155,7 +155,7 @@ h1 em{font-style:normal;color:#FF9ECF;text-shadow:0 0 18px rgba(255,158,207,.6)}
   </article>
   <div class="actions">
     <button class="cta" id="share">Поделиться с друзьями</button>
-    <button class="star" id="gift">Назначить персонажа другу · 50 ★</button>
+    <button class="star" id="gift">Назначить персонажа другу · 10 ★</button>
     <div class="row">
       <button class="ghost" id="again">Пройти ещё раз</button>
       <button class="ghost" id="story">В сторис</button>
@@ -197,7 +197,7 @@ h1 em{font-style:normal;color:#FF9ECF;text-shadow:0 0 18px rgba(255,158,207,.6)}
   <div class="field"><span style="font-weight:700;font-size:15px">Кем друг будет в 2027</span><div class="grid" id="grid" role="group" aria-label="Персонажи"></div><p class="picked" id="picked"></p></div>
   <div class="field"><label for="fWish">Твоё пожелание</label><textarea id="fWish">Пусть 2027 будет таким же громким, как наш смех на кухне в три ночи. Взлетай!</textarea></div>
   <div class="field"><label for="fPromo">Промокод (если есть)</label><input id="fPromo" autocomplete="off" autocapitalize="characters" placeholder="Например, MANDARIN"></div>
-  <button class="star" id="pay">Отправить за 50 ★</button>
+  <button class="star" id="pay">Отправить за 10 ★</button>
 </section>
 
 <section class="screen" id="sPaid" aria-labelledby="t4">
@@ -340,7 +340,8 @@ function track(event, data){ if (!tg) return; try { fetch(API+'/api/event',{meth
 function needTg(){ if (tg) return true; toast('Эта кнопка работает внутри Telegram.'); return false; }
 
 function buildCloud(){
-  const words = shuffle(C.flatMap((c,i)=>shuffle(c.w).slice(0,2).map(w=>({w,i}))));
+  const HIDDEN = new Set([13]); // Кот Баюн-Скроллер убран из выдачи, индекс оставлен для старых ссылок
+  const words = shuffle(C.flatMap((c,i)=>HIDDEN.has(i)?[]:shuffle(c.w).slice(0,2).map(w=>({w,i}))));
   const cl=$('cloud'); cl.textContent='';
   words.forEach((o,k)=>{ const b=document.createElement('button'); b.type='button'; b.className='w s'+(1+(k*7)%3); b.textContent=o.w; b.dataset.i=o.i; b.setAttribute('aria-pressed','false'); b.addEventListener('click',()=>toggle(b)); cl.appendChild(b); });
   picked=[]; upd();
@@ -391,7 +392,7 @@ $('again').addEventListener('click',()=>{ track('again'); buildCloud(); show('sS
 
 function buildGrid(){
   const g=$('grid'); g.textContent='';
-  C.forEach((c,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='pick'; b.setAttribute('aria-label',c.n); b.setAttribute('aria-pressed',String(i===giftChar)); b.innerHTML=art(i,1); b.addEventListener('click',()=>{ giftChar=i; haptic('sel'); buildGrid(); }); g.appendChild(b); });
+  C.forEach((c,i)=>{ if (HIDDEN.has(i)) return; const b=document.createElement('button'); b.type='button'; b.className='pick'; b.setAttribute('aria-label',c.n); b.setAttribute('aria-pressed',String(i===giftChar)); b.innerHTML=art(i,1); b.addEventListener('click',()=>{ giftChar=i; haptic('sel'); buildGrid(); }); g.appendChild(b); });
   $('picked').textContent=''; const s=document.createElement('span'); s.textContent='Выбран: '; const bb=document.createElement('b'); bb.textContent=C[giftChar].n; $('picked').append(s,bb);
 }
 $('gift').addEventListener('click',()=>{ track('gift_open'); giftChar=result?result.i:0; buildGrid(); show('sGift'); });
